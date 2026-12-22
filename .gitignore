@@ -1,0 +1,28 @@
+node_modules/
+dist-web/
+dist/
+src-tauri/target/
+src-tauri/gen/
+# 二进制图标由 CI 生成，不提交
+src-tauri/icons/
+docs/*.png
+.DS_Store
+*.log
+# 密钥与凭据：永不提交
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+*secret*
+.npmrc
+# Android 签名：密钥永不进仓库，只放 GitHub Secrets / 本机
+*.jks
+*.keystore
+keystore.properties
+src-tauri/gen/
+icons/

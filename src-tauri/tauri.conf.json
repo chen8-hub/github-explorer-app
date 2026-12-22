@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GitHub项目浏览",
+  "version": "0.1.0",
+  "identifier": "app.githubexplorer.desktop",
+  "build": {
+    "frontendDist": "../dist-web",
+    "beforeDevCommand": "node scripts/prepare-web.mjs && python3 -m http.server 5173 --directory dist-web",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "node scripts/prepare-web.mjs"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "GitHub 项目浏览",
+        "width": 1280,
+        "height": 860
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png"
+    ]
+  }
+}

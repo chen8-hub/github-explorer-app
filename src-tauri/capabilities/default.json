@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "最小权限：不申请 shell/文件系统等任何 Tauri API 权限",
+  "windows": [
+    "main"
+  ],
+  "permissions": []
+}

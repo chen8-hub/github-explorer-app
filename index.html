@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GitHub 项目浏览 · GitHub Explorer</title>
+<meta name="description" content="浏览 star 过万的 GitHub 热门项目：总榜、近1/3/7天、最新，分类、搜索、收藏与中文翻译切换。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>★</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="项目浏览">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">★</span><div><h1>GitHub 项目浏览</h1><p id="meta">star 过万项目 · 加载中…</p></div></div>
+  <div class="actions">
+    <button id="langToggle" title="切换中文翻译 / 原文">翻译中文</button>
+    <button id="favToggle">☆ 我的收藏</button>
+    <button id="refreshBtn">↻ 刷新</button>
+  </div>
+</header>
+<nav id="tabs" aria-label="榜单"></nav>
+<section class="toolbar">
+  <div id="cats" aria-label="分类"></div>
+  <input id="search" type="search" placeholder="搜索项目名 / 关键词，回车搜索 GitHub 全量…" aria-label="搜索">
+</section>
+<main>
+  <p id="updateBanner" hidden></p>
+  <p id="status" role="status"></p>
+  <div id="grid"></div>
+  <button id="moreBtn" hidden>加载更多</button>
+  <section id="detail" hidden aria-label="项目详情"></section>
+</main>
+<footer>数据来自 GitHub 公开 API · 项目名保留原文，中文描述为翻译缓存，未译项目显示原文并标注 · 收藏保存在本机浏览器</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -5,9 +5,9 @@
   "identifier": "app.githubexplorer.desktop",
   "build": {
     "frontendDist": "../dist-web",
-    "beforeDevCommand": "node scripts/prepare-web.mjs && python3 -m http.server 5173 --directory dist-web",
-    "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "node scripts/prepare-web.mjs"
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "node scripts/prepare-web.mjs --native"
   },
   "app": {
     "windows": [
@@ -18,14 +18,19 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://api.github.com https://chen8-hub.github.io/github-explorer-app/data/; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
   "bundle": {
     "active": true,
+    "publisher": "chen8-hub",
     "targets": "all",
     "icon": [
-      "icons/icon.png"
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
     ]
   }
 }

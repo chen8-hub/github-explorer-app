@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildQuery, searchUrl, normalizeRepo, inCategory, formatCount, safeGithubUrl, safeDownloadUrl, sourceDownloadUrls, normalizeRelease, formatBytes, installHints, detailIntro, suitableScenes, mergeRepos, parseFullName } from "../src/lib.js";
+import { buildQuery, searchUrl, normalizeRepo, inCategory, formatCount, safeGithubUrl, safeDownloadUrl, sourceDownloadUrls, normalizeRelease, formatBytes, installHints, detailIntro, suitableScenes, parseFullName } from "../src/lib.js";
 
 test("总榜查询限定 star 过万并按 star 排序", () => {
   const q = buildQuery({ tab: "total" });
@@ -75,17 +75,4 @@ test("详情介绍/场景/安装提示只依据真实字段", () => {
   assert.ok(suitableScenes(r).some((x) => x.includes("AI")));
   assert.ok(installHints(r).some((h) => h.command?.includes("git clone https://github.com/a/x.git")));
   assert.ok(installHints(r).some((h) => h.command?.includes("requirements.txt")));
-});
-test("mergeRepos 去重、新项目录入、保留译文、未译队列", () => {
-  const existing = [{ githubId: 1, fullName: "a/old", description: "old", descriptionZh: "旧译文", stars: 10001 }];
-  const fresh = [
-    { githubId: 1, fullName: "a/old", description: "old", descriptionZh: null, stars: 11000 },
-    { githubId: 2, fullName: "b/new", description: "brand new", descriptionZh: null, stars: 10002 },
-    { githubId: 3, fullName: "c/zh", description: "has zh", descriptionZh: null, stars: 10003 },
-  ];
-  const { repos, added, untranslated } = mergeRepos(existing, fresh, { "c/zh": "已有译文" });
-  assert.equal(repos.length, 3);
-  assert.deepEqual(added.sort(), ["b/new", "c/zh"]);
-  assert.equal(repos.find((r) => r.fullName === "a/old").descriptionZh, "旧译文");
-  assert.deepEqual(untranslated, ["b/new"]);
 });

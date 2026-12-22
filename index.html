@@ -2,43 +2,65 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GitHub 项目浏览 · GitHub Explorer</title>
-<meta name="description" content="浏览 star 过万的 GitHub 热门项目：总榜、近1/3/7天、最新，分类、搜索、收藏与中文翻译切换。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>★</text></svg>">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GitHub 项目浏览 · 万星热榜</title>
+<meta name="description" content="用中文发现 GitHub 上超过一万颗星的开源项目，查看项目介绍、收藏和直接下载。">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0b1015">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="项目浏览">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-<header>
-  <div class="brand"><span class="logo">★</span><div><h1>GitHub 项目浏览</h1><p id="meta">star 过万项目 · 加载中…</p></div></div>
-  <div class="actions">
-    <button id="langToggle" title="切换中文翻译 / 原文">翻译中文</button>
-    <button id="favToggle">☆ 我的收藏</button>
-    <button id="refreshBtn">↻ 刷新</button>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#68ebc2" d="M18 0C21 13 23 15 36 18 23 21 21 23 18 36 15 23 13 21 0 18 13 15 15 13 18 0Z"/><circle cx="30" cy="6" r="3" fill="#dbfff2"/></svg>GitHub 项目浏览</a>
+  <form id="searchBox" role="search">
+    <button type="submit" data-icon="search" aria-label="搜索"></button>
+    <input id="search" type="search" placeholder="搜索项目、中文简介或标签" maxlength="180" aria-label="搜索关键词" autocomplete="off">
+    <label class="select"><select id="scope" aria-label="搜索范围"><option value="local">万星榜</option><option value="global">GitHub 全站</option></select><i data-icon="down"></i></label>
+  </form>
+  <div class="tools">
+    <button id="langToggle" title="切换简介语言"></button>
+    <button id="favToggle"></button>
+    <button id="install" data-icon="install" aria-label="安装应用" title="安装到手机或电脑"></button>
   </div>
-</header>
-<nav id="tabs" aria-label="榜单"></nav>
-<section class="toolbar">
-  <div id="cats" aria-label="分类"></div>
-  <input id="search" type="search" placeholder="搜索项目名 / 关键词，回车搜索 GitHub 全量…" aria-label="搜索">
-</section>
-<main>
-  <p id="updateBanner" hidden></p>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="heading">
+    <div><h1 id="heading">万星项目热榜</h1>
+    <p id="meta">正在读取项目数据…</p></div>
+  </section>
+  <div id="updateBanner" hidden></div>
+  <section class="filters" aria-label="筛选项目">
+    <div class="filterBar">
+      <nav id="tabs" aria-label="榜单"></nav>
+      <div class="tools">
+        <label class="select"><i data-icon="code"></i><select id="language" aria-label="编程语言"><option value="">全部语言</option></select><i data-icon="down"></i></label>
+        <button id="refreshBtn" data-icon="refresh" aria-label="刷新数据" title="刷新数据"></button>
+      </div>
+    </div>
+    <div id="cats" aria-label="项目分类"></div>
+  </section>
   <p id="status" role="status"></p>
-  <div id="grid"></div>
-  <button id="moreBtn" hidden>加载更多</button>
-  <section id="detail" hidden aria-label="项目详情"></section>
+  <section id="grid" aria-label="项目列表"></section>
+  <div class="pager"><button id="moreBtn" hidden>加载更多</button></div>
 </main>
-<footer>数据来自 GitHub 公开 API · 项目名保留原文，中文描述为翻译缓存，未译项目显示原文并标注 · 收藏保存在本机浏览器</footer>
+<footer class="wrap">数据来自 GitHub 公开仓库 · 译文仅供参考 · 收藏保存在本机</footer>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <form method="dialog"><button data-icon="close" aria-label="关闭"></button></form>
+  <h2 id="helpTitle">安装项目浏览</h2>
+  <p>安装到主屏幕后，可从桌面图标打开，离线时也能查看缓存的榜单。</p>
+  <button id="promptInstall" hidden>立即安装</button>
+  <h3>iPhone / iPad</h3><p>用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」。</p>
+  <h3>Android / 电脑</h3><p>用 Chrome 或 Edge 打开本页，在浏览器菜单中选择「安装应用」或「添加到主屏幕」。</p>
+  <a class="outline" href="https://github.com/chen8-hub/github-explorer-app/releases" target="_blank" rel="noopener noreferrer">查看已发布的安装包 ↗</a>
+</dialog>
+<div id="toast" role="status" hidden></div>
 <script type="module" src="src/app.js"></script>
-</body>
-</html>
+</body></html>

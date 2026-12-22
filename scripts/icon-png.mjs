@@ -1,4 +1,4 @@
-// 纯 Node 生成 PNG 图标（深色底+金色星芒），无第三方依赖。
+// 纯 Node 生成 PNG 图标（深色底+薄荷绿星芒），无第三方依赖。
 import { deflateSync } from "node:zlib";
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -18,8 +18,8 @@ export function iconPng(S = 512) {
     const row = y * (S * 4 + 1);
     for (let x = 0; x < S; x++) {
       const dx = Math.abs(x - S / 2) / (S / 2), dy = Math.abs(y - S / 2) / (S / 2);
-      const star = Math.min(dx, dy) < 0.16 && Math.max(dx, dy) < 0.78;
-      const [r, g, b] = star ? [245, 197, 66] : [13, 17, 23];
+      const star = Math.sqrt(dx) + Math.sqrt(dy) < 0.9 || Math.hypot(x / S - .76, y / S - .24) < .052;
+      const [r, g, b] = star ? [104, 235, 194] : [11, 16, 21];
       const o = row + 1 + x * 4;
       raw[o] = r; raw[o + 1] = g; raw[o + 2] = b; raw[o + 3] = 255;
     }

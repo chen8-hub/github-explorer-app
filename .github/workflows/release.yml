@@ -1,0 +1,154 @@
+name: 构建桌面版与 Android 安装包
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 检查版本与标签一致，避免安装包无法升级
+        run: |
+          node --input-type=commonjs <<'JS'
+          const { version } = require("./package.json");
+          const config = require("./src-tauri/tauri.conf.json");
+          const cargo = require("node:fs").readFileSync("src-tauri/Cargo.toml", "utf8");
+          const rustVersion = /^version\s*=\s*"([^"]+)"/m.exec(cargo)?.[1];
+          if (!/^\d+\.\d{1,3}\.\d{1,3}$/.test(version) || version !== config.version || version !== rustVersion)
+            throw Error("请同步 package.json、tauri.conf.json 和 Cargo.toml 的版本号");
+          if (process.env.GITHUB_EVENT_NAME === "push" && process.env.GITHUB_REF_NAME !== "v" + version)
+            throw Error("仅接受与源码版本相同的标签 v" + version);
+          JS
+      - run: npm test
+
+  desktop:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: windows-x64
+            args: --bundles nsis
+          - runner: macos-latest
+            platform: macos-universal
+            args: --bundles dmg --target universal-apple-darwin
+          - runner: ubuntu-24.04
+            platform: linux-x64
+            args: --bundles deb,appimage
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 安装 Linux 依赖
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2t64
+      - name: 准备 Rust 与前端工具
+        shell: bash
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          fi
+          npm ci --ignore-scripts
+      - name: 构建并收集指定安装包
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          NO_STRIP: "true"
+        run: |
+          npm run desktop:build -- --ci ${{ matrix.args }}
+          mkdir installers
+          out="installers/github-explorer-$PLATFORM"
+          bundle="src-tauri/target/release/bundle"
+          case "$RUNNER_OS" in
+            Windows) cp "$bundle"/nsis/*.exe "$out.exe" ;;
+            macOS) cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg "$out.dmg" ;;
+            Linux)
+              cp "$bundle"/deb/*.deb "$out.deb"
+              cp "$bundle"/appimage/*.AppImage "$out.AppImage"
+              ;;
+          esac
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-${{ matrix.platform }}
+          path: installers/
+          if-no-files-found: error
+          retention-days: 14
+
+  android:
+    needs: validate
+    uses: ./.github/workflows/release-android.yml
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+  # 所有平台构建成功后，由一个独立任务创建草稿。既不执行仓库代码，也不覆盖已有版本。
+  draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+      - name: 核对清单并生成校验和
+        working-directory: installers
+        run: |
+          if [[ -f github-explorer-android-test.apk ]]; then
+            echo 'Android 为临时测试签名，仅供测试。更新前需卸载旧包，可能丢失本机收藏。' > ../notes.txt
+            apk=github-explorer-android-test.apk
+          else
+            echo 'Android 使用维护者提供的签名。' > ../notes.txt
+            apk=github-explorer-android-release.apk
+          fi
+          echo "APK_NAME=$apk" >> "$GITHUB_ENV"
+          echo '桌面版未进行开发者签名或公证。请核对安装包来源与 SHA256SUMS.txt。' >> ../notes.txt
+          sha256sum github-explorer-windows-x64.exe github-explorer-macos-universal.dmg \
+            github-explorer-linux-x64.deb github-explorer-linux-x64.AppImage "$apk" > SHA256SUMS.txt
+      - name: 创建 Release 草稿
+        working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::error::此标签已有发布记录，请先人工核对。"
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "GitHub 项目浏览 $GITHUB_REF_NAME" --notes-file ../notes.txt \
+            github-explorer-windows-x64.exe github-explorer-macos-universal.dmg \
+            github-explorer-linux-x64.deb github-explorer-linux-x64.AppImage \
+            "$APK_NAME" SHA256SUMS.txt

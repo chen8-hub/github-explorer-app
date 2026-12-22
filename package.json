@@ -5,16 +5,19 @@
   "description": "GitHub 项目浏览：star 过万项目总榜/热榜/分类/搜索/收藏/中文翻译，网页版 + Tauri 桌面版",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/prepare-web.mjs && python3 -m http.server 5173 --directory dist-web",
-    "test": "node --test tests/lib.test.mjs",
+    "dev": "node scripts/prepare-web.mjs && node scripts/serve.mjs",
+    "test": "node --test",
     "fetch-data": "node scripts/fetch-data.mjs",
     "tauri": "tauri",
-    "desktop:dev": "tauri dev",
+    "desktop:dev": "npm run icons && tauri dev",
     "desktop:build": "node scripts/generate-icon.mjs && tauri icon src-tauri/icons/icon.png && tauri build",
     "generate-icon": "node scripts/generate-icon.mjs",
     "android:init": "tauri android init",
-    "android:build": "node scripts/generate-icon.mjs && tauri android build --apk",
-    "android:build:debug": "node scripts/generate-icon.mjs && tauri android build --debug --apk"
+    "android:build": "npm run icons && tauri android build --apk",
+    "android:build:debug": "npm run icons && tauri android build --debug --apk",
+    "build": "node scripts/prepare-web.mjs",
+    "translate": "node scripts/translate.mjs",
+    "icons": "node scripts/generate-icon.mjs && tauri icon src-tauri/icons/icon.png"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"

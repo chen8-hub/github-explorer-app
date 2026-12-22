@@ -1,62 +1,242 @@
 {
-  "codecrafters-io/build-your-own-x": "通过从零开始重新实现你最喜欢的技术来精通编程。",
-  "sindresorhus/awesome": "😎 关于各种有趣主题的 Awesome 列表 [注意：拉取请求暂时已被禁用，直到我有机会处理完现有的拉取请求为止]",
-  "morluto/rea": "对一切进行逆向工程，重新想象一切。对从应用行为到原生二进制文件的任何内容进行逆向工程。Discord：https://discord.gg/reatools",
-  "public-apis/public-apis": "一份免费 API 汇总列表",
-  "freeCodeCamp/freeCodeCamp": "freeCodeCamp.org 的开源代码库和课程。免费学习数学、编程和计算机科学。",
-  "EbookFoundation/free-programming-books": ":books: 可免费获取的编程书籍",
-  "openclaw/openclaw": "真正能做事的 AI。任何操作系统。任何平台。龙虾之道。🦞",
-  "donnemartin/system-design-primer": "学习如何设计大规模系统。为系统设计面试做准备。包含 Anki 闪卡。",
-  "nilbuild/developer-roadmap": "交互式路线图、指南和其他教育内容，帮助开发者在职业生涯中成长。",
-  "jwasham/coding-interview-university": "成为软件工程师的完整计算机科学学习计划。",
-  "mattpocock/skills": "面向真正工程师的 Skills。直接取自我的 .agents 目录。",
-  "awesome-selfhosted/awesome-selfhosted": "一份可在您自己的服务器上托管的自由软件网络服务和 Web 应用程序列表",
-  "obra/superpowers": "一个行之有效的智能体技能框架与软件开发方法论。",
-  "vinta/awesome-python": "一份权威清单，回答了“我想用 Python 做 X，应该使用哪个工具？”的问题。",
-  "affaan-m/ECC": "智能体运行框架性能优化系统。面向 Claude Code、Codex、Opencode、Cursor 及更多工具的技能、本能、记忆、安全与研究优先开发。",
-  "deepseek-ai/deepseek-harness": "DeepSeek Harness：一切皆插件。",
-  "practical-tutorials/project-based-learning": "基于项目的教程精选列表",
-  "996icu/996.ICU": "一个用于统计星标和进行贡献的仓库。按下 F，向光荣的开发者们致敬。",
-  "NousResearch/hermes-agent": "与你共同成长的智能体",
-  "trimstray/the-book-of-secret-knowledge": "一个包含富有启发性的列表、手册、速查表、博客、黑客技巧、一行命令、cli/web 工具及更多内容的合集。",
-  "torvalds/linux": "Linux 内核源代码树",
-  "react/react": "用于 Web 和原生用户界面的库。",
-  "multica-ai/andrej-karpathy-skills": "一个单独的 CLAUDE.md 文件，用于改进 Claude Code 的行为，源自 Andrej Karpathy 对 LLM 编程陷阱的观察。",
-  "anomalyco/opencode": "这款开源编程智能体。",
-  "TheAlgorithms/Python": "所有用 Python 实现的算法",
-  "firecrawl/firecrawl": "Firecrawl 是可让你的智能体变得更聪明的知识基础设施。它将你的智能体连接到网络，也连接到 Alexandria——我们收罗其他一切内容的资料库。",
-  "DietrichGebert/ponytail": "DietrichGebert/ponytail：让你的 AI 智能体像房间里最懒的资深开发者那样思考。最好的代码，就是你从未写过的代码。",
-  "yt-dlp/yt-dlp": "一款功能丰富的命令行音频/视频下载器",
-  "n8n-io/n8n": "一款具有原生 AI 能力的 Fair-code 工作流自动化平台。结合可视化构建与自定义代码，自托管或云端，400+ 项集成。",
-  "ossu/computer-science": "🎓 通往免费自学计算机科学教育的路径！",
-  "DigitalPlatDev/FreeDomain": "面向所有人的免费域名注册和实用的 DNS 学习资源。",
-  "anthropics/skills": "Agent Skills 的公共仓库",
-  "vuejs/vue": "这是 Vue 2 的仓库。关于 Vue 3，请前往 https://github.com/vuejs/core",
-  "massgravel/Microsoft-Activation-Scripts": "一款开源的 Windows 和 Office 激活工具，提供 HWID、Ohook、TSforge 和 Online KMS 激活方法，以及高级故障排除。",
-  "stablyai/orca": "Orca 让你能使用自己的订阅运行一支机器人舰队（例如 Claude Code、Grok、Agy、Codex）。支持桌面端、移动端和远程运行时。",
-  "microsoft/markitdown": "用于将文件和办公文档转换为 Markdown 的 Python 工具。",
-  "avelino/awesome-go": "精心整理的优秀 Go 框架、库和软件列表",
-  "tensorflow/tensorflow": "一个面向所有人的开源机器学习框架",
-  "521xueweihan/HelloGitHub": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
-  "trekhleb/javascript-algorithms": "📝 用 JavaScript 实现的算法和数据结构，附有说明及延伸阅读链接",
-  "microsoft/vscode": "Visual Studio Code",
-  "ultraworkers/claw-code": "一个由智能体管理的博物馆展品，使用 Rust 以及 Gajae-Code / LazyCodex 构建——开发和维护均无人工干预。",
-  "ohmyzsh/ohmyzsh": "🙃 一个令人愉悦、由社区驱动的框架，用于管理您的 zsh 配置。由 2,600+ 名贡献者共同打造，拥有数百个插件（git、rails、laravel、node、python、docker、kubectl、aws 等）、为您的终端增添趣味的主题，以及自动更新，让您的命令行有家的感觉。",
-  "ollama/ollama": "快速启动并运行 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 以及其他模型。",
-  "Significant-Gravitas/AutoGPT": "AutoGPT 为你提供一支 AI 专家团队，用于研究、内容、销售和运营。可使用托管平台，也可使用你自己的基础设施和模型访问权限自行托管。",
-  "jackfrued/Python-100-Days": "Python - 100天从新手到大师",
-  "CyC2018/CS-Notes": ":books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计",
-  "getify/You-Dont-Know-JS": "一套关于 JS 语言的系列书籍（已出版 2 版）。",
-  "flutter/flutter": "Flutter 让构建面向移动设备及更广泛领域的精美应用变得轻松快捷",
-  "f/prompts.chat": "原名 Awesome ChatGPT Prompts。分享、发现并收集来自社区的提示词。免费且开源——为你的组织自行托管，并完全保障隐私。",
-  "msitarzewski/agency-agents": "一家完整的 AI 机构，触手可及——从前端巫师到 Reddit 社区忍者，从奇思妙想注入者到现实检验者。每个智能体都是一位专精领域的专家，拥有个性、流程和经验证的交付成果。",
-  "github/gitignore": "有用的 .gitignore 模板集合",
-  "twbs/bootstrap": "用于在 Web 上开发响应式、移动优先项目的最受欢迎的 HTML、CSS 和 JavaScript 框架。",
-  "huggingface/transformers": "🤗 Transformers：面向文本、视觉、音频和多模态模型的最先进机器学习模型的模型定义框架，同时适用于推理和训练。",
-  "nextlevelbuilder/ui-ux-pro-max-skill": "一个提供设计智能的 AI 技能，用于在多个平台上构建专业的 UI/UX。",
-  "clash-verge-rev/clash-verge-rev": "一个基于 Tauri 的现代 GUI 客户端，专为在 Windows、macOS 和 Linux 上运行而设计，提供量身定制的代理体验。",
-  "AUTOMATIC1111/stable-diffusion-webui": "Stable Diffusion Web UI",
-  "Graphify-Labs/graphify": "将任何代码库连同其文档、SQL 模式、配置和 PDF 转换为可查询的知识图谱。一个面向 Claude Code、Cursor、Codex 和 Gemini CLI 的 /graphify skill：本地确定性的 AST 解析、每条边都有说明、无向量存储。",
-  "langgenius/dify": "在一个协作工作区中构建智能体工作流和 RAG 流水线，并获得丰富的 AI 模型与工具支持。可部署在云端、VPC 中或自行托管，从而让团队无需重建技术栈即可从原型阶段推进到生产阶段。",
-  "farion1231/cc-switch": "一款适用于 Claude Code、Codex、OpenCode、DeepSeek Harness 等的跨平台桌面一体化助手。唯一官方网站：ccswitch.io"
+  "codecrafters-io/build-your-own-x": {
+    "source": "Master programming by recreating your favorite technologies from scratch.",
+    "zh": "跟着教程从零实现自己感兴趣的技术，在动手编程的过程中弄懂它们的工作原理。"
+  },
+  "sindresorhus/awesome": {
+    "source": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+    "zh": "按主题收集各类 Awesome 精选清单，方便查找工具和学习资料。维护者正处理积压的合并请求，暂不接收新请求。"
+  },
+  "morluto/rea": {
+    "source": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+    "zh": "从应用的运行行为到原生二进制文件，用逆向工程分析软件的工作方式。"
+  },
+  "public-apis/public-apis": {
+    "source": "A collective list of free APIs",
+    "zh": "汇总可免费使用的公开 API，方便开发者查找项目能接入的数据和服务。"
+  },
+  "freeCodeCamp/freeCodeCamp": {
+    "source": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
+    "zh": "收录 freeCodeCamp.org 的开源代码和课程，可免费学习数学、编程和计算机科学。"
+  },
+  "EbookFoundation/free-programming-books": {
+    "source": ":books: Freely available programming books",
+    "zh": "汇总可免费阅读的编程书籍，方便按学习方向寻找教材。"
+  },
+  "openclaw/openclaw": {
+    "source": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+    "zh": "能替你执行任务的个人 AI 助手，支持多种操作系统和平台。"
+  },
+  "donnemartin/system-design-primer": {
+    "source": "Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.",
+    "zh": "学习如何设计大规模系统，准备系统设计面试。附有可用 Anki 复习的记忆卡片。"
+  },
+  "nilbuild/developer-roadmap": {
+    "source": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
+    "zh": "用交互式路线图和学习指南规划开发者的职业路径，涵盖前端、后端和运维等方向。"
+  },
+  "jwasham/coding-interview-university": {
+    "source": "A complete computer science study plan to become a software engineer.",
+    "zh": "为希望成为软件工程师的人设计的计算机科学学习计划，涵盖算法、数据结构和编程面试准备。"
+  },
+  "mattpocock/skills": {
+    "source": "Skills for Real Engineers. Straight from my .agents directory.",
+    "zh": "作者从自己的 .agents 目录中整理出的智能体技能，供软件工程师在开发中使用。"
+  },
+  "awesome-selfhosted/awesome-selfhosted": {
+    "source": "A list of Free Software network services and web applications which can be hosted on your own servers",
+    "zh": "汇总可以部署在自己服务器上的网络服务和网页应用，收录的项目均为自由软件。"
+  },
+  "obra/superpowers": {
+    "source": "An agentic skills framework & software development methodology that works.",
+    "zh": "为编程智能体提供技能框架和软件开发方法，帮助团队组织从构思到编写代码的工作。"
+  },
+  "vinta/awesome-python": {
+    "source": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+    "zh": "按用途整理 Python 框架、库和工具，帮助你为具体任务挑选合适的工具。"
+  },
+  "affaan-m/ECC": {
+    "source": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "zh": "为 Claude Code、Codex、OpenCode 和 Cursor 等编程智能体优化运行环境，涵盖技能、行为习惯、记忆、安全和先调研后开发的工作方式。"
+  },
+  "deepseek-ai/deepseek-harness": {
+    "source": "DeepSeek Harness: Everything is a Plugin.",
+    "zh": "面向 AI 智能体的 DeepSeek Harness 运行框架，各项功能都以插件形式提供。"
+  },
+  "practical-tutorials/project-based-learning": {
+    "source": "Curated list of project-based tutorials",
+    "zh": "精选以完成实际项目为目标的编程教程，涵盖 Python、JavaScript、Go 和 C++ 等语言。"
+  },
+  "996icu/996.ICU": {
+    "source": "Repo for counting stars and contributing. Press F to pay respect to glorious developers.",
+    "zh": "用于统计星标、接收社区贡献的仓库。按 F 键向开发者致敬。"
+  },
+  "NousResearch/hermes-agent": {
+    "source": "The agent that grows with you",
+    "zh": "Hermes Agent 是一款旨在随使用者一起成长的 AI 智能体。"
+  },
+  "trimstray/the-book-of-secret-knowledge": {
+    "source": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
+    "zh": "汇集技术手册、速查表、博客、实用技巧、单行命令和命令行及网页工具，方便开发和运维时查阅。"
+  },
+  "torvalds/linux": {
+    "source": "Linux kernel source tree",
+    "zh": "Linux 内核的源代码仓库，供查阅和研究内核实现。"
+  },
+  "react/react": {
+    "source": "The library for web and native user interfaces.",
+    "zh": "用于构建网页和原生应用界面的 JavaScript 库。"
+  },
+  "multica-ai/andrej-karpathy-skills": {
+    "source": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+    "zh": "将 Andrej Karpathy 总结的大语言模型编程常见问题整理成一份 CLAUDE.md 文件，用来指导 Claude Code 编写代码。"
+  },
+  "anomalyco/opencode": {
+    "source": "The open source coding agent.",
+    "zh": "开源的 AI 编程智能体，可辅助开发者编写代码。"
+  },
+  "TheAlgorithms/Python": {
+    "source": "All Algorithms implemented in Python",
+    "zh": "用 Python 实现各类算法，包括搜索和排序，适合对照源码学习和练习。"
+  },
+  "firecrawl/firecrawl": {
+    "source": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "zh": "为 AI 智能体接入网页和 Alexandria 资料库，支持网页搜索、抓取和数据提取。"
+  },
+  "DietrichGebert/ponytail": {
+    "source": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "zh": "让 AI 编程助手像“最懒的资深开发者”一样思考，先判断哪些代码根本不必写。"
+  },
+  "yt-dlp/yt-dlp": {
+    "source": "A feature-rich command-line audio/video downloader",
+    "zh": "通过命令行下载音频和视频，提供多种下载选项。"
+  },
+  "n8n-io/n8n": {
+    "source": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "zh": "内置 AI 功能的工作流自动化平台。可结合可视化编排和自定义代码，接入 400 多项服务，支持自行部署和云端使用，采用 Fair-code 授权模式。"
+  },
+  "ossu/computer-science": {
+    "source": "🎓 Path to a free self-taught education in Computer Science!",
+    "zh": "一条免费自学计算机科学的路线，将课程组织成系统的学习计划。"
+  },
+  "DigitalPlatDev/FreeDomain": {
+    "source": "Free domain registration and practical DNS learning resources for everyone.",
+    "zh": "提供免费域名注册服务和域名解析系统（DNS）的实践学习资料。"
+  },
+  "anthropics/skills": {
+    "source": "Public repository for Agent Skills",
+    "zh": "Anthropic 公开的智能体技能库，方便了解和使用各类 Agent Skills。"
+  },
+  "vuejs/vue": {
+    "source": "This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core",
+    "zh": "Vue 2 的源码仓库。Vue 3 的源码位于 vuejs/core。"
+  },
+  "massgravel/Microsoft-Activation-Scripts": {
+    "source": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.",
+    "zh": "开源的 Windows 和 Office 激活工具，支持多种激活方式和进阶故障排查。"
+  },
+  "stablyai/orca": {
+    "source": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+    "zh": "使用已有的 Claude Code、Grok、Agy 或 Codex 等订阅，同时运行多个机器人。支持桌面端、移动端和远程运行环境。"
+  },
+  "microsoft/markitdown": {
+    "source": "Python tool for converting files and office documents to Markdown.",
+    "zh": "用 Python 将办公文档、PDF 等文件转换为 Markdown 文本。"
+  },
+  "avelino/awesome-go": {
+    "source": "A curated list of awesome Go frameworks, libraries and software",
+    "zh": "精选 Go 语言的框架、程序库和软件，方便为项目挑选工具。"
+  },
+  "tensorflow/tensorflow": {
+    "source": "An Open Source Machine Learning Framework for Everyone",
+    "zh": "开源的机器学习框架，可用于神经网络和深度学习项目。"
+  },
+  "521xueweihan/HelloGitHub": {
+    "source": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
+    "zh": "分享 GitHub 上有趣且适合入门的开源项目。"
+  },
+  "trekhleb/javascript-algorithms": {
+    "source": "📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings",
+    "zh": "用 JavaScript 实现算法和数据结构，附有原理说明和延伸阅读链接。"
+  },
+  "microsoft/vscode": {
+    "source": "Visual Studio Code",
+    "zh": "微软的 Visual Studio Code 代码编辑器源码仓库。"
+  },
+  "ultraworkers/claw-code": {
+    "source": "An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.",
+    "zh": "一件由智能体管理的博物馆展品，使用 Rust 和 Gajae-Code、LazyCodex 构建。项目方称开发和维护全程由智能体完成。"
+  },
+  "ohmyzsh/ohmyzsh": {
+    "source": "🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.",
+    "zh": "由 2,600 多名社区贡献者共同打造的 Zsh 配置管理框架。提供数百个插件、终端主题和自动更新功能。"
+  },
+  "ollama/ollama": {
+    "source": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+    "zh": "快速运行 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma 等大语言模型。"
+  },
+  "Significant-Gravitas/AutoGPT": {
+    "source": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "zh": "用一组 AI 智能体分担调研、内容制作、销售和运营工作。可使用托管平台，也可用自己的服务器和模型自行部署。"
+  },
+  "jackfrued/Python-100-Days": {
+    "source": "Python - 100天从新手到大师",
+    "zh": "用 100 天由浅入深学习 Python 编程。"
+  },
+  "CyC2018/CS-Notes": {
+    "source": ":books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计",
+    "zh": "技术面试复习笔记，涵盖 LeetCode、操作系统、计算机网络和系统设计等基础知识。"
+  },
+  "getify/You-Dont-Know-JS": {
+    "source": "A book series (2 published editions) on the JS language.",
+    "zh": "深入讲解 JavaScript 语言的系列书籍，已出版两版。"
+  },
+  "flutter/flutter": {
+    "source": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
+    "zh": "用一套跨平台开发框架快速构建手机、桌面和网页应用。"
+  },
+  "f/prompts.chat": {
+    "source": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+    "zh": "原名 Awesome ChatGPT Prompts。可发现、分享和收藏社区提示词，免费开源，也可在组织内部自行部署。"
+  },
+  "msitarzewski/agency-agents": {
+    "source": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+    "zh": "提供分工明确的 AI 智能体角色，涵盖前端开发、Reddit 社区运营、创意策划和可行性审查等。每个角色都有自己的个性、工作流程和交付要求。"
+  },
+  "github/gitignore": {
+    "source": "A collection of useful .gitignore templates",
+    "zh": "收集常用的 .gitignore 模板，帮助 Git 忽略无需提交的项目文件。"
+  },
+  "twbs/bootstrap": {
+    "source": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+    "zh": "用 HTML、CSS 和 JavaScript 开发响应式网页的框架，优先考虑移动设备上的使用体验。"
+  },
+  "huggingface/transformers": {
+    "source": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+    "zh": "用于定义、训练和运行机器学习模型的框架，涵盖文本、图像、音频和多模态任务。"
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+    "source": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+    "zh": "为 AI 助手提供跨平台界面设计和用户体验设计方面的指导，适用于网页和移动应用等项目。"
+  },
+  "clash-verge-rev/clash-verge-rev": {
+    "source": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+    "zh": "基于 Tauri 的图形化代理客户端，可在 Windows、macOS 和 Linux 上管理代理配置。"
+  },
+  "AUTOMATIC1111/stable-diffusion-webui": {
+    "source": "Stable Diffusion web UI",
+    "zh": "在网页界面中使用 Stable Diffusion，可根据文字或已有图片生成图像。"
+  },
+  "Graphify-Labs/graphify": {
+    "source": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+    "zh": "把代码、文档、SQL 表结构、配置和 PDF 转成可查询的知识图谱。支持 Claude Code、Cursor、Codex 和 Gemini CLI，在本地解析抽象语法树，无需向量数据库，可追溯每条关联。"
+  },
+  "langgenius/dify": {
+    "source": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "zh": "在同一个工作区协作搭建智能体工作流和检索增强生成（RAG）流程。支持多种模型和工具，可部署到云端、专有网络或自己的服务器。"
+  },
+  "farion1231/cc-switch": {
+    "source": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+    "zh": "跨平台桌面助手，集中管理 Claude Code、Codex、OpenCode 和 DeepSeek Harness 等工具的服务商和技能配置。"
+  }
 }

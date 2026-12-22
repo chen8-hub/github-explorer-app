@@ -25,9 +25,10 @@ export function isoDaysAgo(days, now = new Date()) {
   return d.toISOString().slice(0, 10);
 }
 
-/** 构造 GitHub Search API 查询：始终限定 star>10000。 */
-export function buildQuery({ tab = "total", category = "all", keyword = "" } = {}, now = new Date()) {
-  const parts = ["stars:>10000"];
+/** 构造 GitHub Search API 查询：默认万星，主动选择 GitHub 全站时不限星数。 */
+export function buildQuery({ tab = "total", category = "all", keyword = "", global = false } = {}, now = new Date()) {
+  const parts = ["is:public","fork:true"];
+  if (!global) parts.push("stars:>10000");
   const cat = CATEGORIES.find((c) => c.id === category);
   if (cat && cat.query) parts.push(cat.query);
   if (tab === "1d") parts.push(`pushed:>=${isoDaysAgo(1, now)}`);
@@ -54,7 +55,7 @@ export function searchUrl(params, page = 1, perPage = 30) {
 export function safeGithubUrl(url) {
   try {
     const u = new URL(String(url || ""));
-    if (u.protocol === "https:" && u.hostname === "github.com") return u.toString();
+    if (u.protocol === "https:" && !u.username && !u.password && !u.port && u.hostname === "github.com") return u.toString();
   } catch {}
   return "#";
 }
@@ -63,6 +64,7 @@ const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 /** 把 GitHub API 原始条目或本地数据规范化为应用内部结构（字段白名单，不透传未知字段）。 */
 export function normalizeRepo(r = {}) {
+  r = r && typeof r === "object" ? r : {};
   const internal = Boolean(r.fullName);
   return {
     githubId: num(internal ? r.githubId : r.id),
@@ -84,12 +86,13 @@ export function normalizeRepo(r = {}) {
     defaultBranch: typeof (internal ? r.defaultBranch : r.default_branch) === "string" ? (internal ? r.defaultBranch : r.default_branch) : null,
     sizeKb: num(internal ? r.sizeKb : r.size),
     watchers: num(internal ? r.watchers : r.watchers_count),
+    starDelta: Object.fromEntries(["1d","3d","7d"].map(k => [k, Number.isSafeInteger(r.starDelta?.[k]) ? r.starDelta[k] : null])),
     archived: Boolean(r.archived),
   };
 }
 
 const CATEGORY_TOPICS = {
-  ai: ["ai", "llm", "machine-learning", "deep-learning", "chatgpt", "agent", "ai-agents"],
+  ai: ["ai-agent","agent-skills","artificial-intelligence","ai", "llm", "machine-learning", "deep-learning", "chatgpt", "agent", "ai-agents"],
   frontend: ["frontend", "react", "vue", "css", "javascript", "ui"],
   backend: ["backend", "api", "server", "database"],
   data: ["data", "data-science", "analytics", "database"],
@@ -98,13 +101,13 @@ const CATEGORY_TOPICS = {
   game: ["game", "games", "game-engine"],
   security: ["security", "privacy", "encryption"],
   system: ["linux", "operating-system", "kernel", "self-hosted"],
-  learning: ["awesome-list", "awesome", "tutorial", "education", "learning"],
+  learning: ["tutorials","algorithm","algorithms","roadmap","awesome-list", "awesome", "tutorial", "education", "learning"],
 };
 
 /** 本地全量数据（data/repos.json）时的分类判断。 */
 export function inCategory(repo, category) {
   if (!category || category === "all") return true;
-  const wanted = CATEGORY_TOPICS[category] || [];
+  const wanted = Object.hasOwn(CATEGORY_TOPICS, category) ? CATEGORY_TOPICS[category] : [];
   const topics = (repo.topics || []).map((t) => String(t).toLowerCase());
   return wanted.some((w) => topics.includes(w));
 }
@@ -136,7 +139,7 @@ const DOWNLOAD_HOSTS = new Set([
 export function safeDownloadUrl(url) {
   try {
     const u = new URL(String(url || ""));
-    if (u.protocol === "https:" && DOWNLOAD_HOSTS.has(u.hostname)) return u.toString();
+    if (u.protocol === "https:" && !u.username && !u.password && !u.port && DOWNLOAD_HOSTS.has(u.hostname)) return u.toString();
   } catch {}
   return "#";
 }
@@ -168,23 +171,24 @@ export function repoApiUrl(fullName) {
 }
 
 /** 规范化 Release 资产（字段白名单 + 下载链接白名单）。 */
-export function normalizeRelease(data) {
+export function normalizeRelease(data, expectedRepo) {
   if (!data || typeof data !== "object") return null;
-  const assets = (Array.isArray(data.assets) ? data.assets : []).slice(0, 50).map((a) => ({
+  const path = parseFullName(expectedRepo) ? "/" + expectedRepo.toLowerCase() + "/releases/download/" : null;
+  const assets = (Array.isArray(data.assets) ? data.assets : []).map((a) => ({
     name: str(a?.name),
     size: num(a?.size),
     downloadCount: num(a?.download_count),
     updatedAt: typeof a?.updated_at === "string" ? a.updated_at : null,
     url: safeDownloadUrl(a?.browser_download_url),
-  })).filter((a) => a.name && a.url !== "#");
+  })).filter((a) => a.name && a.url !== "#" && (!expectedRepo || (path && new URL(a.url).origin === "https://github.com" && new URL(a.url).pathname.toLowerCase().startsWith(path))));
   return {
     tag: str(data.tag_name),
     name: str(data.name),
     publishedAt: typeof data.published_at === "string" ? data.published_at : null,
     htmlUrl: safeGithubUrl(data.html_url),
     assets,
-    sourceZipUrl: safeDownloadUrl(data.zipball_url?.replace("https://api.github.com/repos/", "https://codeload.github.com/").replace("/zipball/", "/zip/refs/tags/")),
-    sourceTarUrl: safeDownloadUrl(data.tarball_url?.replace("https://api.github.com/repos/", "https://codeload.github.com/").replace("/tarball/", "/tar.gz/refs/tags/")),
+    sourceZipUrl: safeDownloadUrl(str(data.zipball_url).replace("https://api.github.com/repos/", "https://codeload.github.com/").replace("/zipball/", "/zip/refs/tags/")),
+    sourceTarUrl: safeDownloadUrl(str(data.tarball_url).replace("https://api.github.com/repos/", "https://codeload.github.com/").replace("/tarball/", "/tar.gz/refs/tags/")),
   };
 }
 
@@ -231,7 +235,6 @@ export function installHints(repo) {
     hints.push({ label: "若含 package.json，常见启动方式", command: "npm install && npm run dev" });
   } else if (lang === "Python") {
     hints.push({ label: "若含 requirements.txt，常见安装方式", command: "pip install -r requirements.txt" });
-    hints.push({ label: "若是可安装的 Python 包，也可尝试", command: `pip install ${repo.name || ""}`.trim() });
   } else if (lang === "Rust") {
     hints.push({ label: "Rust 项目常见构建方式", command: "cargo build --release" });
   } else if (lang === "Go") {
@@ -266,22 +269,4 @@ export function detailIntro(repo, zhText) {
   if (repo.archived) facts.push("注意：原仓库已归档（archived），可能不再维护");
   parts.push(facts.join("，") + "。");
   return parts;
-}
-
-/**
- * 自动更新合并：新抓取数据与已有数据按 githubId/fullName 去重合并，
- * 保留已有中文译文，算出新增项目与未译队列。纯函数，供脚本与测试共用。
- */
-export function mergeRepos(existingRepos = [], freshRepos = [], translations = {}) {
-  const prevByKey = new Map();
-  for (const r of existingRepos) prevByKey.set(r.githubId || r.fullName, r);
-  const added = [];
-  const repos = freshRepos.map((r) => {
-    const prev = prevByKey.get(r.githubId || r.fullName) || prevByKey.get(r.fullName);
-    if (!prev && existingRepos.length) added.push(r.fullName);
-    const descriptionZh = r.descriptionZh || translations[r.fullName] || prev?.descriptionZh || null;
-    return { ...r, descriptionZh };
-  }).sort((a, b) => b.stars - a.stars);
-  const untranslated = repos.filter((r) => r.description && !r.descriptionZh).map((r) => r.fullName);
-  return { repos, added, untranslated };
 }

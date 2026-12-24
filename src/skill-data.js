@@ -13,6 +13,12 @@ const originals = [
 ];
 
 const thirdParty = {
+  "academy-guide":["Claude 学习指南","生活成长","notes","按你的使用问题推荐 Claude Academy 的课程、教程和案例。","入门 学习 课程 教程 claude"],
+  "claude-api":["Claude API 开发指南","设计开发","code","查询 SDK 用法、工具调用、缓存与模型迁移说明。","编程 开发 接口 claude sdk"],
+  "discernment-nudge":["关键假设复核","数据分析","chart","针对一份建议或分析提出复核问题，检查事实、假设和遗漏。","决策 建议 分析 推理 复核 假设"],
+  "deploy-to-vercel":["发布网站到 Vercel","设计开发","code","为网站或应用创建部署和预览链接，需要相应的项目权限。","部署 应用 网站 发布 上线 vercel"],
+  "vercel-cli-with-tokens":["Vercel 命令行部署","设计开发","code","通过已授权的命令行环境管理部署、项目配置和环境变量。","部署 网站 发布 命令行 运维 vercel"],
+  "vercel-optimize":["Vercel 成本与性能分析","设计开发","chart","结合用量指标和项目配置，找出值得优先处理的性能与费用问题。","成本 费用 性能 优化 vercel"],
   "pdf":["PDF 处理","办公效率","notes","读取、合并或拆分 PDF，提取表格与文字。","文档 提取 转换 扫描 合并"],
   "docx":["Word 文档编辑","办公效率","notes","制作与调整 Word 文档、批注和修订。","文档 排版 报告"],
   "pptx":["制作 PowerPoint 演示文稿","办公效率","slides","创建、修改和检查演示文稿文件。","幻灯 演示 汇报 课件 ppt"],

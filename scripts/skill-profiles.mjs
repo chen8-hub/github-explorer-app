@@ -7,6 +7,15 @@ const invalid = /[<>\p{Cc}\p{Cf}\uFFFD]|\b(?:https?|javascript|data):|www\./iu;
 const safe = text => typeof text === "string" && text.length > 0 && text.length <= maxLength &&
   text === text.trim() && !invalid.test(text);
 const translatable = s => s && /[a-z]{2}/i.test(s) && !/\p{Script=Han}/u.test(s);
+const terminology = /\b(?:React|Next\.js|Expo|Vue|Anthropic|Claude|Vercel|Slack|Playwright|TypeScript|Tailwind|shadcn|FastMCP|MCP|p5\.js|Nuxt|SvelteKit|Astro|ViewTransition)\b/gi;
+
+// 产品名、协议名、框架名被误译为普通词时不发布该译文。
+function validTranslation(source, text) {
+  if (!safe(text) || !validZh(source,text)) return false;
+  const normalized = s=>s.toLowerCase().replace(/\s+/gu,"");
+  const value=normalized(text);
+  return (source.match(terminology)||[]).every(term=>value.includes(normalized(term)));
+}
 
 export function validateProfile(p) {
   if (!p || typeof p.blob !== "string" || !/^[0-9a-f]{40}$/.test(p.blob) || !safe(p.summary) ||
@@ -17,7 +26,7 @@ export function validateProfile(p) {
   }
   for (const k of ["summary","usage"]) {
     const zh = k + "Zh";
-    if (zh in p && (!translatable(p[k]) || !safe(p[zh]) || !validZh(p[k],p[zh]))) {
+    if (zh in p && (!translatable(p[k]) || !validTranslation(p[k],p[zh]))) {
       throw new Error("Skill 译文格式不正确");
     }
   }
@@ -25,6 +34,7 @@ export function validateProfile(p) {
 
 function excerpt(text) {
   const value = text.trim().replace(/^["']|["']$/g,"").replace(/\s+/gu," ")
+    .replace(/<\/?([A-Z][A-Za-z0-9.]{1,60})\s*\/?>/g,"$1")
     .replace(/\[([^\]\n]{1,160})\]\([^)\n]{1,512}\)/g,"$1")
     .replace(/(?:https?:\/\/|www\.)\S+/gi,"").replace(/[*`]/g,"").trim();
   if (!value || invalid.test(value)) return "";
@@ -129,7 +139,7 @@ export async function translateProfiles(sources, model = localModel) {
   let done = 0;
   for (const [p,k] of queue) {
     const zh = translations.get(p[k]);
-    if (safe(zh) && validZh(p[k],zh)) {
+    if (validTranslation(p[k],zh)) {
       p[k+"Zh"] = zh;
       done++;
     }

@@ -201,3 +201,11 @@ test("外部文本去掉链接和格式，限制长度，拒绝控制符、标�
     assert.throws(() => validateProfile({...valid, ...extra}));
   }
 });
+
+test("保留 JSX 组件名，拒绝把技术名词译成普通词，等待后续补译", async () => {
+  const profile = extractProfile(document("Use React <ViewTransition> to animate page changes."));
+  assert.equal(profile.summary,"Use React ViewTransition to animate page changes.");
+  const rows=[{profile}];
+  assert.equal(await translateProfiles(rows,()=>["使用反应和视图转换实现页面动画。"]),0);
+  assert.equal(await translateProfiles(rows,()=>["使用 React ViewTransition 实现页面动画。"]),1);
+});

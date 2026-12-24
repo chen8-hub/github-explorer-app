@@ -74,7 +74,7 @@ export function startShop({request,storage,toast,esc,native}){
     if(!p)return "";
     const zh=[p.summaryZh,p.usageZh].filter(Boolean);
     return `<details class="authorNote"${p.revised?" open":""}>
-      <summary>${p.revised?"作者说明已更新 · 请以最新原文为准":"作者说明 · 自动同步"}${zh.length?" · 含机器翻译":""}</summary>
+      <summary>${p.revised?"作者说明已更新 · 请以最新原文为准":"作者说明 · 自动同步"}${zh.length?" · 译文供参考":""}</summary>
       ${zh.length?`<p>${esc(zh.join(" "))}</p><small>原文</small>`:""}
       <p>${esc([p.summary,p.usage].filter(Boolean).join(" "))}</p>
     </details>`;

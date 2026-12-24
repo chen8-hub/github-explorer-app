@@ -42,7 +42,7 @@ const thirdParty = {
   "react-native-skills":["React Native 开发","设计开发","code","构建移动端界面并改善列表与动画性能。","移动 手机 性能 开发"],
   "composition-patterns":["React 组件组合","设计开发","code","梳理可复用组件与状态共享方式。","组件 架构 开发"],
   "web-design-guidelines":["网页设计检查","设计开发","slides","检查界面的可访问性、排版和交互细节。","网页 视觉 网站 设计 检查"],
-  "writing-guidelines":["界面文案指南","内容创作","copy","调整提示、按钮和界面说明的措辞。","写作 文案 提示"],
+  "writing-guidelines":["文档与文案审阅","内容创作","copy","对照写作指南检查文章、帮助文档和网页说明的表达与语气。","写作 文案 文档 审稿 语气 风格"],
 };
 
 export function sourceEntry(s) {

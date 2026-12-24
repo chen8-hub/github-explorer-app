@@ -1,7 +1,7 @@
 {
-  "name": "GitHub 项目浏览",
-  "short_name": "项目浏览",
-  "description": "GitHub star 过万项目热榜、分类搜索收藏与中文翻译",
+  "name": "Skill 集市 · GitHub 项目浏览",
+  "short_name": "Skill 集市",
+  "description": "发现、收藏、下载 AI 技能，浏览 GitHub 万星项目热榜",
   "lang": "zh-CN",
   "start_url": ".",
   "scope": ".",

@@ -1,6 +1,7 @@
 const prefix = "explorer@" + self.registration.scope + "-";
-const version = prefix + "5";
+const version = prefix + "6";
 const files = ["./","index.html","src/app.js","src/lib.js","src/icons.js","src/catalog.js","src/styles.css",
+  "src/market.js","src/market.css","src/skill-zip.js","src/skill-data.js","src/cover.js","packs/index.json","data/skill-sources.json",
   "src/skyline.svg","icons/icon-192.png","icons/icon-512.png","manifest.webmanifest","data/seed.json","data/translations.json","data/repos.json"];
 const urls = new Set(files.map(file=>new URL(file,self.registration.scope).href));
 self.addEventListener("install", e=>e.waitUntil(

@@ -2,6 +2,7 @@ import { TABS, CATEGORIES, searchUrl, formatCount, sourceDownloadUrls, latestRel
   repoApiUrl, normalizeRelease, formatBytes, suitableScenes, parseFullName } from "./lib.js";
 import {readRepo, rankRepos, inspectSnapshot, platform} from "./catalog.js";
 import {icon} from "./icons.js";
+import {startShop} from "./market.js";
 
 const $ = selector => document.querySelector(selector);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -225,7 +226,7 @@ function renderDetail() {
       <div class="entryLinks">
         ${link(r.htmlUrl,icon("external")+"GitHub 原仓库","outline")}
         <button class="outline" data-readme>阅读项目说明</button>
-        <button data-copy="${esc(location.href)}" title="复制项目链接" aria-label="复制项目链接">${icon("copy")}</button>
+        <button data-copy="${esc(location.protocol==="file:"?"https://chen8-hub.github.io/github-explorer-app/"+location.hash:location.href)}" title="复制项目链接" aria-label="复制项目链接">${icon("copy")}</button>
       </div>
       <div id="readme" hidden></div>
       <h3>直接下载</h3>
@@ -270,7 +271,7 @@ async function showReadme() {
 }
 function closeDetail() {
   if (history.state?.openedHere) history.back();
-  else { history.replaceState(null,"",location.pathname+location.search); route(); }
+  else { history.replaceState(null,"","#trending"); route(); }
 }
 async function route() {
   const seq=++detailSeq;
@@ -416,7 +417,10 @@ $("#searchBox").onsubmit=e=>{e.preventDefault();search();};
 $("#search").oninput=e=>{
   if($("#scope").value==="local" || !e.target.value.trim()) search();
 };
-$("#install").hidden=native || matchMedia("(display-mode: standalone)").matches;
+$("#install").hidden=native || location.protocol==="file:" || matchMedia("(display-mode: standalone)").matches;
+$("#marketInstall").hidden=$("#install").hidden;
+$("#marketInstall").onclick=()=>$("#help").showModal();
+$("#repoApp .brand").href="#discover";
 $("#install").onclick=()=>$("#help").showModal();
 window.addEventListener("beforeinstallprompt",e=>{
   e.preventDefault(); promptInstall=e; $("#promptInstall").hidden=false;
@@ -424,11 +428,23 @@ window.addEventListener("beforeinstallprompt",e=>{
 $("#promptInstall").onclick=async()=>{
   await promptInstall?.prompt(); promptInstall=null; $("#promptInstall").hidden=true;
 };
-window.addEventListener("hashchange",route);
+const shop=startShop({request,storage,toast,esc,native});
+let repoReady;
+async function navigate(){
+  const trending=location.hash==="#trending" || location.hash.startsWith("#repo=");
+  $("#market").hidden=trending;
+  $("#repoApp").hidden=!trending;
+  shop.navigate(!trending);
+  document.title=trending?"万星热榜 · GitHub 项目浏览":"Skill 集市 · GitHub 项目浏览";
+  if(!trending){ await route(); return; }
+  repoReady??=refresh(true);
+  await repoReady;
+  await route();
+}
+window.addEventListener("hashchange",navigate);
 window.addEventListener("online",render);
 window.addEventListener("offline",render);
-await refresh(true);
-await route();
-if (!native && "serviceWorker" in navigator && window.isSecureContext) {
+await navigate();
+if (!native && location.protocol!=="file:" && "serviceWorker" in navigator && window.isSecureContext) {
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }

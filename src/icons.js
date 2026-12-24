@@ -1,5 +1,13 @@
 // 统一的 24×24 线条图标。本文件不包含外部资源。
 const shapes = {
+  discover:'<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2 6-6 2 2-6z"/>',
+  shelf:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2m-13 5h18m-11-2v4h4v-4"/>',
+  stack:'<rect x="6" y="5" width="12" height="15" rx="2"/><path d="M10 1h4m-4 22h4m-3-13 4 3-4 2z"/>',
+  share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>',
+  left:'<path d="m15 5-7 7 7 7"/>',
+  right:'<path d="m9 5 7 7-7 7"/>',
+  check:'<path d="m5 12 5 5 10-10"/>',
+  flame:'<path d="M10 3q7 3 7 10 2-1 2-4c6 14-14 18-14 6q0-4 3-7 0 4 2 4 3-4 0-9z"/>',
   search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/>',
   bookmark:'<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/>',
   star:'<path d="m12 2 3.1 6.3L22 9.4l-5 4.8 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.4l6.9-1.1z"/>',

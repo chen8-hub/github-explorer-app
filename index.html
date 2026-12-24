@@ -5,18 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GitHub 项目浏览 · 万星热榜</title>
-<meta name="description" content="用中文发现 GitHub 上超过一万颗星的开源项目，查看项目介绍、收藏和直接下载。">
+<title>Skill 集市 · GitHub 项目浏览</title>
+<meta name="description" content="按想做的事发现 AI 技能，浏览例子、收藏、下载独立 Skill，也能继续逛 GitHub 万星热榜。">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1015">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="项目浏览">
+<meta name="apple-mobile-web-app-title" content="Skill 集市">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="src/styles.css">
+<link rel="stylesheet" href="src/market.css">
 </head>
 <body>
+<div id="market">
+  <header><div class="wrap mast">
+    <a href="#discover" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#68ebc2" d="M18 0C21 13 23 15 36 18 23 21 21 23 18 36 15 23 13 21 0 18 13 15 15 13 18 0Z"/><circle cx="30" cy="6" r="3" fill="#dbfff2"/></svg>Skill 集市</a>
+    <nav aria-label="Skill 导航" id="marketNav"></nav>
+    <form role="search" id="skillSearch"><button type="submit" data-icon="search" aria-label="搜索 Skill"></button><input id="query" type="search" autocomplete="off" maxlength="120" aria-label="按需求搜索 Skill" placeholder="想做什么？试试「做宣传视频」"></form>
+    <button id="marketInstall" title="安装到桌面" aria-label="安装到桌面" data-icon="install"></button>
+  </div></header>
+  <main class="wrap" id="marketView"><p class="noResults">正在准备 Skill…</p></main>
+  <footer class="wrap">Skill 集市 · GitHub 项目浏览　收藏和记录仅保存在本机</footer>
+</div>
+<dialog id="skillSheet" aria-labelledby="skillTitle"></dialog>
+<dialog id="reels" aria-label="逐个浏览 Skill"></dialog>
+<div id="repoApp" hidden>
 <header><div class="wrap bar">
   <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#68ebc2" d="M18 0C21 13 23 15 36 18 23 21 21 23 18 36 15 23 13 21 0 18 13 15 15 13 18 0Z"/><circle cx="30" cy="6" r="3" fill="#dbfff2"/></svg>GitHub 项目浏览</a>
   <form id="searchBox" role="search">
@@ -25,6 +39,7 @@
     <label class="select"><select id="scope" aria-label="搜索范围"><option value="local">万星榜</option><option value="global">GitHub 全站</option></select><i data-icon="down"></i></label>
   </form>
   <div class="tools">
+    <a class="backMarket" href="#discover">Skill 集市</a>
     <button id="langToggle" title="切换简介语言"></button>
     <button id="favToggle"></button>
     <button id="install" data-icon="install" aria-label="安装应用" title="安装到手机或电脑"></button>
@@ -51,11 +66,12 @@
   <div class="pager"><button id="moreBtn" hidden>加载更多</button></div>
 </main>
 <footer class="wrap">数据来自 GitHub 公开仓库 · 译文仅供参考 · 收藏保存在本机</footer>
+</div>
 <dialog id="detail" aria-labelledby="detailTitle"></dialog>
 <dialog id="help" aria-labelledby="helpTitle">
   <form method="dialog"><button data-icon="close" aria-label="关闭"></button></form>
-  <h2 id="helpTitle">安装项目浏览</h2>
-  <p>安装到主屏幕后，可从桌面图标打开，离线时也能查看缓存的榜单。</p>
+  <h2 id="helpTitle">安装 Skill 集市</h2>
+  <p>添加到主屏幕后，点图标就能浏览 Skill 和万星榜。成功缓存后，离线也能打包原创技能。</p>
   <button id="promptInstall" hidden>立即安装</button>
   <h3>iPhone / iPad</h3><p>用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」。</p>
   <h3>Android / 电脑</h3><p>用 Chrome 或 Edge 打开本页，在浏览器菜单中选择「安装应用」或「添加到主屏幕」。</p>

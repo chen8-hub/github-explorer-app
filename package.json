@@ -16,6 +16,7 @@
     "android:build": "npm run icons && tauri android build --apk",
     "android:build:debug": "npm run icons && tauri android build --debug --apk",
     "build": "node scripts/prepare-web.mjs",
+    "portable": "node scripts/prepare-web.mjs && node scripts/portable.mjs",
     "translate": "node scripts/translate.mjs",
     "icons": "node scripts/generate-icon.mjs && tauri icon src-tauri/icons/icon.png"
   },

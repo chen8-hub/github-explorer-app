@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "algorithmic-art",
+      "path": "skills/algorithmic-art",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "brand-guidelines",
+      "path": "skills/brand-guidelines",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "canvas-design",
+      "path": "skills/canvas-design",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "doc-coauthoring",
+      "path": "skills/doc-coauthoring",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "docx",
+      "path": "skills/docx",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "frontend-design",
+      "path": "skills/frontend-design",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "internal-comms",
+      "path": "skills/internal-comms",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "mcp-builder",
+      "path": "skills/mcp-builder",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "pdf",
+      "path": "skills/pdf",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "pptx",
+      "path": "skills/pptx",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "skill-creator",
+      "path": "skills/skill-creator",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "slack-gif-creator",
+      "path": "skills/slack-gif-creator",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "theme-factory",
+      "path": "skills/theme-factory",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "web-artifacts-builder",
+      "path": "skills/web-artifacts-builder",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "webapp-testing",
+      "path": "skills/webapp-testing",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "ref": "main",
+      "id": "xlsx",
+      "path": "skills/xlsx",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "id": "composition-patterns",
+      "path": "skills/composition-patterns",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "id": "react-best-practices",
+      "path": "skills/react-best-practices",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": true
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "id": "react-native-skills",
+      "path": "skills/react-native-skills",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "id": "react-view-transitions",
+      "path": "skills/react-view-transitions",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": true
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "id": "web-design-guidelines",
+      "path": "skills/web-design-guidelines",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": true
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "ref": "main",
+      "id": "writing-guidelines",
+      "path": "skills/writing-guidelines",
+      "files": null,
+      "hasScripts": null,
+      "hasZip": false
+    }
+  ]
+}

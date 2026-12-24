@@ -1,21 +1,53 @@
-# GitHub 项目浏览
+# Skill 集市 · GitHub 项目浏览
 
-[打开网页版](https://chen8-hub.github.io/github-explorer-app/) · [查看同步进度](https://github.com/chen8-hub/github-explorer-app/actions/workflows/update-data.yml) · [已发布版本](https://github.com/chen8-hub/github-explorer-app/releases)
+[项目网站](https://chen8-hub.github.io/github-explorer-app/) · [Skill 目录更新](.github/workflows/scan-skills.yml) · [热榜同步进度](https://github.com/chen8-hub/github-explorer-app/actions/workflows/update-data.yml) · [已发布版本](https://github.com/chen8-hub/github-explorer-app/releases)
 
-用中文浏览 GitHub 上超过 10,000 Stars 的公开项目。首页显示本次实际加载的仓库数、中文简介数和数据日期。首次同步完成前提供 60 条内置项目，数量会随每日快照变化。
+首页可以按想做的事找 AI 技能，查看示例，把喜欢的 Skill 收进工具箱。原有的 GitHub 项目浏览保留在「万星热榜」。本页说明仓库当前版本的功能，网站内容以最近一次部署为准。
 
-## 使用
+## 找到并下载 Skill
 
-- **查项目**　在万星榜中可用中文、仓库名、语言和标签筛选，也可以切换「GitHub 全站」后按回车，搜索公开仓库，不限星数。全站模式只在提交搜索时向 GitHub 发送关键词，受 GitHub 搜索服务的结果上限和限流影响。
+1. **发现或搜索**　在搜索框输入「给产品拍宣传片」「整理会议记录」等需求。集市在本机匹配标题、简介、作者和用途标签，还能按类别筛选或勾选「只看可直接下载」。
+2. **刷一刷**　按当前结果逐个看。手机上下滑动，电脑可用方向键、滚轮或「上一个」「下一个」。点「详情」查看来源和获取方式，原创 Skill 还附带输入和输出示例。
+3. **收藏和打包**　点书签加入工具箱。勾选多个原创 Skill，点「打包下载」即可保存一个 ZIP，也能将选中项存为分组。删除分组会保留收藏。
+4. **分享和记录**　「分享清单」分享当前分组或全部收藏。「我的」可分别查看和清空浏览记录、下载记录。下载记录只表示发起过下载，是否保存成功请看浏览器。
+
+| 卡片按钮 | 可以获得什么 |
+| --- | --- |
+| 下载 Skill | 首批 10 个集市原创中文 Skill，按 MIT 许可提供。浏览器在本机生成独立 ZIP，含说明、参考示例和许可证。 |
+| 作者 ZIP | 从作者的 GitHub 仓库获取独立压缩包，需要联网。第三方文件不参与合并打包。 |
+| 查看目录 | 打开作者的 Skill 文件夹。若选择「下载整个仓库 ZIP」，解压后需自行找到对应目录，核对依赖和许可。 |
+
+**下载后怎么用**　以「短视频分镜脚本」为例，解压 ZIP，把整个 `video-storyboard` 文件夹放入项目的 `.agents/skills/`，使入口为 `.agents/skills/video-storyboard/SKILL.md`。用 Codex 打开该项目，输入 `$video-storyboard 给读书应用写一份 30 秒的分镜脚本`。批量包解压后每项各有一个文件夹。集市不会自动安装或执行 Skill。
+
+首批 10 个原创包解压后，在隔离的项目目录中通过了 Codex CLI 的 `skills/list` 识别检查。检查覆盖名称和目录识别，尚未逐项验证模型输出效果。
+
+## 手机与离线使用
+
+用 Safari 打开网站，点分享后选「添加到主屏幕」。Android 可用 Chrome 的安装选项。网页成功缓存后可离线浏览集市和热榜、搜索本地数据、打包原创 Skill。GitHub 全站搜索、原始 README、第三方文件和外部链接需要联网。本站不提供下载加速。
+
+也可以用浏览器直接打开单文件版 `skill-market.html`。它使用构建时的快照，分享时会复制一段以 `skills:` 开头的清单码，粘贴到集市搜索框即可查看。网页版通过链接分享。两种方式都只传递技能标识，接收方能看到其当前目录中收录的项目。
+
+## 万星热榜
+
+这里可浏览 GitHub 上超过 10,000 Stars 的公开项目。榜单显示本次加载的仓库数、中文简介数和数据日期。首次同步前提供 60 条内置项目。
+
+- **查项目**　在万星榜中可用中文、仓库名、语言和标签筛选。切换到「GitHub 全站」会用已有关键词搜索不限星数的公开仓库，新输入的词按回车提交。全站搜索受 GitHub 的结果上限和限流影响。
 - **看热度**　总榜按 Star 总数排列。1 天、3 天、7 天榜按对应 UTC 日期快照的净增 Star 排列，只对有基线的仓库计算。暂无历史时会标注并展示期间有代码推送的项目。最新榜按代码推送时间排列。
 - **看用途**　点击项目即可查看简介、标签对应的用途、原文和仓库信息。点击「阅读项目说明」可按需加载原始 README 文本，至多展示前 30,000 个字符。项目名始终保留原文。
 - **下载**　无需登录即可访问公开源码 ZIP、TAR.GZ 和作者上传的最新 Release 文件。可按系统筛选、复制链接，也可打开原仓库。源码通常需要构建，发布附件也可能只是文档或校验文件。安装前请自行核实来源。
-- **收藏**　书签与语言偏好仅保存在本机。浏览器清除站点数据或卸载应用可能导致收藏丢失。
-- **手机安装**　用 Safari 打开网页版，点分享后选「添加到主屏幕」。Android 可用 Chrome 浏览器的安装选项。成功加载并缓存后可离线看榜单，实时搜索、原文说明与文件下载需要联网。iOS 使用网页应用。
+- **收藏**　项目收藏与 Skill 工具箱分开保存。收藏、分组、记录和语言偏好仅保存在本机。清除站点数据或卸载应用可能导致记录丢失。
 
 ## 自动更新与翻译
 
-仓库 Settings → Pages → Build and deployment 的 Source 选择 GitHub Actions。提交到 main 会先测试并构建静态站点，部署内容只包含前端资源和展示数据。安装包通过独立的打包流程生成。
+仓库 Settings → Pages → Build and deployment 的 Source 选择 GitHub Actions。提交到 main 会先测试并构建静态站点，部署内容包括前端资源、展示数据和原创 Skill 包。桌面版与 Android 安装包通过独立流程生成。
+
+### Skill 来源
+
+- 原创 Skill 存放在 [skills/](skills/)，中文卡片、示例和搜索标签由 [src/skill-data.js](src/skill-data.js) 维护。构建时校验目录和引用，在 `dist-web/packs/` 生成各项 ZIP 和 `index.json`。详情中显示的 SHA-256 对应单个原创 ZIP。
+- 外部目录来自 [Anthropic](https://github.com/anthropics/skills) 和 [Vercel](https://github.com/vercel-labs/agent-skills)。独立工作流「更新外部 Skill 目录」计划每天北京时间 10:17 运行，也支持手动触发。它在 GitHub Actions 中扫描默认分支的 `skills/<名称>/SKILL.md`，只保存目录元数据到 `data/skill-sources.json`。初始条目指向 main，成功刷新后固定到对应提交。Vercel 仓库同级同名的 ZIP 可从作者处单独获取。
+- 扫描失败保留上一版。只有 main 分支会提交变更并触发站点部署，其他分支手动运行仅生成供检查的目录文件。外部 Skill 不会复制进原创包。
+
+### 万星项目同步
 
 首次把更新工作流推到 main 时、此后每天北京时间 08:30 定时触发，也可在 Actions 中手动运行「每日更新项目数据」。任务按星数区间分页查询公开仓库（包含 fork），检查总数、可见性及重复项。抓取失败时不提交不完整的快照。GitHub 搜索索引和数据会实时变化，快照不代表无遗漏的实时总数。
 
@@ -30,15 +62,16 @@
 
 ## 开发
 
-使用 Node.js 24，网页运行与测试无须安装 npm 依赖。
+使用 Node.js 24，网页运行与测试无须安装 npm 依赖。下列命令可分别执行。
 
 ```sh
-npm test
-npm run dev
-npm run build
+npm test          # 运行测试
+npm run dev       # 构建并启动本地预览
+npm run build     # 生成网站和独立 Skill 包
+npm run portable  # 重新构建并生成 dist/skill-market.html
 ```
 
-开发地址为 http://127.0.0.1:5173/ ，生产目录为 `dist-web/`。服务默认仅监听本机。数据同步和翻译由 Actions 运行，无需配置个人令牌。
+开发地址为 http://127.0.0.1:5173/ ，生产目录为 `dist-web/`。服务默认仅监听本机。单文件版无需启动服务器。数据同步和翻译由 Actions 运行，无需配置个人令牌。
 
 桌面端先安装 [Tauri 平台依赖](https://tauri.app/start/prerequisites/)，再运行以下命令。
 
@@ -50,7 +83,7 @@ npm run desktop:build
 
 ## 安装包
 
-Actions 中手动运行「构建桌面版与 Android 安装包」，测试产物保留 14 天。可单独运行「构建 Android APK」。Windows 目标为 EXE，macOS 为通用 DMG，Linux 为 DEB 和 AppImage。桌面包未做开发者签名或公证。原生客户端内置构建时数据，启动时会尝试读取本站新快照。
+Actions 中手动运行「构建桌面版与 Android 安装包」，测试产物保留 14 天。可单独运行「构建 Android APK」。Windows 目标为 EXE，macOS 为通用 DMG，Linux 为 DEB 和 AppImage。桌面包未做开发者签名或公证。原生客户端内置构建时数据，首次打开万星热榜时会尝试读取本站新榜单。
 
 推送与 package.json、Cargo.toml 和 tauri.conf.json 版本一致的 `vX.Y.Z` 标签，所有平台通过后才生成一个 Release 草稿和 SHA256SUMS.txt。维护者核验后决定是否发布。仓库中存在打包流程不代表已有可下载版本。
 

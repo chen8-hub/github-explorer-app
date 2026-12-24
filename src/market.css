@@ -1,0 +1,215 @@
+/* Skill 发现页与已有项目榜共用颜色、字体和表单基础。 */
+#market {min-height:100dvh}
+#market header {background:#0c1319}
+.mast,#marketNav,#skillSearch,.sActions,.sFoot,.sFoot>span,.sListHead,.featureLabel,.kind,.sTop,.sFilters,.sHeading,.bulk,.kitBuild,.kitBuild form,.sCheck,.stepper,.suggest,.sourceLine,.heroControls {display:flex;align-items:center}
+.mast {gap:32px;height:76px}
+.mast .brand{font-size:22px;letter-spacing:-.6px;font-weight:740}
+.mast .brand svg{width:33px}
+#marketNav {height:100%;gap:24px;font-weight:530}
+#marketNav a {color:#b4c0cb;white-space:nowrap;position:relative;height:100%}
+#marketNav a:hover,#marketNav a[aria-current=page] {color:var(--accent)}
+#marketNav a[aria-current=page]:after{content:"";height:3px;border-radius:3px;position:absolute;bottom:0;left:4px;right:4px;background:var(--accent)}
+#marketNav b{font-size:11px;border-radius:9px;background:var(--soft);padding:0 6px;color:var(--accent)}
+#marketNav a[data-nav=search] {display:none}
+#skillSearch,.kitBuild input{border:1px solid #2c3841;border-radius:12px;margin-left:auto;background:#080f14;color:var(--muted)}
+#skillSearch{height:43px;flex:1;max-width:342px;min-width:0;padding-right:12px}
+#skillSearch:focus-within {border-color:var(--accent);box-shadow:0 0 0 3px #61f4bd15}
+#skillSearch button {width:42px;flex-shrink:0}
+#query {min-width:30px;flex:1;color:var(--ink);outline:none;appearance:none}
+#marketInstall{color:#bcd2d0;width:33px}
+#marketInstall svg{width:21px;height:21px}
+.backMarket{color:var(--accent);font-weight:600}
+.feature,.sTile,.reelPreview{--tone:#104c48;--dark:#102928;--glint:#6debc1}
+.art-notes{--tone:#1a4478;--dark:#102137;--glint:#70caff}
+.art-slides{--tone:#47327b;--dark:#211e3e;--glint:#c2a2ff}
+.art-copy{--tone:#763440;--dark:#351e2e;--glint:#ffb392}
+.art-map{--tone:#3a396d;--dark:#252544;--glint:#c2b6ff}
+.art-code{--tone:#33417d;--dark:#152242;--glint:#8eafff}
+.art-chart{--tone:#105a47;--dark:#0a2f2a;--glint:#71edb7}
+#spot{margin-top:26px}
+.feature{min-height:290px;position:relative;border-radius:24px;border:1px solid color-mix(in srgb,var(--tone) 65%,var(--glint) 22%);background:linear-gradient(111deg,#0e1b22 1%,var(--dark) 38%,var(--tone) 82%,var(--dark));isolation:isolate;overflow:hidden;display:flex;align-items:center;touch-action:pan-y}
+.feature:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--glint) .65px,transparent 1.4px);background-size:17px 17px;opacity:.19;mask-image:linear-gradient(90deg,transparent 25%,black);z-index:-1}
+.featureArt{position:absolute;width:52%;height:100%;right:1%;top:0;overflow:hidden}
+.skillArt{display:block;width:100%;height:100%;transition:transform .32s}
+.artButton:hover .skillArt,.featureArt:hover .skillArt{transform:scale(1.045)}
+.featureCopy{padding:37px 0 42px 4.4%;position:relative;width:51%}
+.featureLabel{font-size:13px;letter-spacing:1px;font-weight:590;gap:9px;color:var(--glint);font-variant-numeric:tabular-nums}
+.featureLabel span{width:26px;height:1px;background:currentColor;opacity:.5}
+.featureLabel i{display:block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 13px currentColor}
+.feature h1{margin:16px 0 8px;line-height:1.25}
+.feature h1 button{font-size:clamp(33px,3.5vw,46px);font-weight:745;white-space:normal;text-align:left;line-height:1.2;letter-spacing:-1px}
+.feature p{color:#c0d4d6;font-size:16px;max-width:490px;line-height:1.72;text-wrap:pretty}
+.sActions{gap:10px;flex-wrap:wrap}
+.feature .sActions {margin-top:26px;gap:13px}
+.secondary,.getPack,.heroControls button,.moreExample,.kitBuild button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;gap:7px;font-size:14px;line-height:1.3;border:1px solid #354654;border-radius:10px;font-weight:550;white-space:nowrap}
+.secondary,.heroControls button,.kitBuild button{background:#16222b;color:#d7e3e8}
+.secondary:hover,.kitBuild button:hover{background:#20333c;border-color:#568582}
+.getPack{background:var(--accent);color:#07312a;border-color:transparent;font-weight:670}
+.getPack:not(:disabled):hover,a.getPack:hover{background:#91f6d2;color:#051e16}
+.getPack.light {color:#bdcbd9;background:#22303b}
+.feature .getPack,.feature .secondary,.feature .moreExample{min-height:44px;font-size:15px;padding-inline:21px}
+.feature .secondary,.heroControls button{background:#08182069;border-color:#c2fff73f}
+.feature .moreExample{padding-inline:7px;background:none;border:none;color:#cce7e2}
+.heroControls{position:absolute;gap:7px;right:20px;bottom:19px}
+.heroControls button{width:36px;min-height:36px;padding:0;border-radius:50%;backdrop-filter:blur(7px)}
+#marketView{min-height:70dvh;padding-bottom:24px}
+.sHeading,.sListHead,.sTop,.bulk,.sFilters,.kitBuild,.sFoot,.stepper{justify-content:space-between;gap:12px}
+.sListHead {margin:29px 0 14px}
+.sListHead h2{display:flex;align-items:baseline;font-size:23px;letter-spacing:-.4px;line-height:1.28;gap:11px;font-weight:700}
+.sListHead h2 span{font-size:14px;font-weight:500;color:var(--muted)}
+.sBrowse.secondary{min-height:36px;color:var(--accent);border-color:#28544c;background:#102822}
+.sFilters{margin-bottom:20px;flex-wrap:wrap}
+.kind,.suggest{gap:7px;flex-wrap:wrap}
+.kind button{padding:0 16px;min-height:35px;color:#acbac7;background:#131b23;border:1px solid #22303a;border-radius:30px;font-size:13px}
+.kind [aria-pressed=true]{background:#1c3832;color:#7af1ca;border-color:#397765}
+.sCheck {gap:8px;color:#bdcdd3;cursor:pointer;font-size:13px;min-height:34px}
+.sCheck input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;margin:0}
+.sGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sTile{display:flex;flex-direction:column;background:#101820;border:1px solid #24313a;overflow:hidden;border-radius:18px;transition:border-color .2s;cursor:pointer}
+.sTile:hover{border-color:#466360}
+.sPreview,.reelPreview{border-bottom:1px solid #ffffff0d;position:relative;background:linear-gradient(135deg,var(--dark),var(--tone) 79%,var(--dark));isolation:isolate;overflow:hidden}
+.sPreview{height:clamp(130px,12vw,163px)}
+.sPreview:after,.reelPreview:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 60%,#070b1d3a)}
+.artButton{display:block;position:absolute;inset:0;height:100%;width:100%;border-radius:0}
+.sCategory,.sPreview .sSave{position:absolute;z-index:1;top:13px;background:#0a141eb3;border:1px solid #d2fff41c;backdrop-filter:blur(7px)}
+.sCategory{left:14px;pointer-events:none;line-height:24px;border-radius:7px;padding:0 8px;color:#e1eeee;font-size:12px}
+.sPreview .sSave{right:13px;top:11px;width:35px;min-height:35px;border-radius:50%;color:#f3fafe}
+.sPreview .sSave:hover,.sSave[aria-pressed=true]{color:var(--accent)}
+.sSave[aria-pressed=true] .icon{fill:var(--accent);stroke:var(--accent)}
+.sContent{padding:16px 19px 15px;display:flex;flex-direction:column;flex:1}
+.sContent h2 button {font-size:19px;font-weight:660;line-height:1.3;text-align:left;letter-spacing:-.2px;min-height:27px;border-radius:2px;white-space:normal;overflow-wrap:anywhere}
+.sContent p{margin:7px 0 15px;line-height:1.68;color:#b4c1cd;text-wrap:pretty;flex:1}
+.sFoot{border-top:1px solid #213039;padding-top:12px;gap:6px}
+.sFoot>span{font-size:12px;color:#a2b4bf;gap:7px}
+.sFoot i{font-style:normal;color:#697987}
+.sFoot .getPack{min-height:34px;padding:6px 12px;border-radius:8px;background:#163932;color:#72ecc5;font-size:13px}
+.sFoot .getPack.light{background:#1c2a35;color:#c7d5e2}
+.sFoot .getPack:hover{background:#225248;color:#b9ffe3}
+.sHeading{margin:36px 0 24px;flex-wrap:wrap}
+.sHeading h1{font-size:30px;margin-bottom:4px}
+.sHint,.sHeading p,.kitBuild small,.noResults,.stepper span{color:#9eb1bf;overflow-wrap:anywhere}
+.noResults{padding:60px 16px;text-align:center}
+.noResults .secondary{display:flex;margin:18px auto;width:max-content}
+.bulk,.kitBuild,.kitBuild form{flex-wrap:wrap}
+.bulk{margin:18px 0}
+.kitBuild{margin-bottom:23px}
+.kitBuild form{gap:8px}
+.kitBuild input{padding:8px 12px;width:200px}
+.kitBuild small{font-size:13px}
+.kits{margin:14px 0 20px}
+#marketView>.sHint{margin:15px 0}
+#toast{z-index:12;max-width:90vw;width:max-content;text-align:center;overflow-wrap:anywhere}
+.sTop{position:sticky;top:0;background:#111b23;border-bottom:1px solid #24333f;padding:10px 24px;z-index:2;color:#b8cbd6}
+.sTop button{width:34px}
+.sDetail{padding:20px 26px 28px;overflow-wrap:anywhere}
+.sDetail h2{font-size:25px;line-height:1.42}
+.sDetail h3{font-size:17px;margin-top:19px;padding-top:16px}
+.sDetail p{margin:6px 0;color:#beced6;line-height:1.75}
+.sDetail .sActions{margin:18px 0}
+.sDetail .sHint,#marketView>.sHint{font-size:13px}
+.sDetail code{color:var(--accent)}
+.sDetail summary{padding-block:4px}
+.example,.sourceLine{border-radius:12px;background:#0c1319;padding:14px 16px;border:1px solid #23343e}
+.example small{color:var(--accent);font-size:12px;font-weight:600}
+.example p{white-space:pre-line;margin:4px 0 12px}
+.example p:last-child{margin-bottom:0}
+.sourceLine{gap:9px;font-size:13px;color:#97b8ca}
+#reels{max-width:min(94vw,540px);width:540px;overflow:hidden;max-height:94dvh;padding:0}
+#reels[open]{display:flex;flex-direction:column}
+.reelBody{overflow:auto;overscroll-behavior:contain;min-height:0}
+.reelPreview{height:clamp(118px,22dvh,245px)}
+#reels h2{margin-top:6px}
+.stepper{padding:12px 20px;border-top:1px solid var(--border);font-size:13px}
+.stepper button{font-size:13px}
+.sFeedback{position:sticky;bottom:0;z-index:3;background:#b7f8e3;color:#0d3128;text-align:center;padding:9px;overflow-wrap:anywhere}
+@media(max-width:1060px){
+ .mast{gap:20px}#marketNav{gap:16px}
+ .sGrid{gap:15px}.sContent{padding:13px}
+ .featureCopy{width:55%}.featureArt{width:46%}
+ #marketNav .icon{display:none}
+ .sFoot>span{gap:4px}
+}
+@media(max-width:920px){
+ .sGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sPreview{height:151px}
+ .feature .sActions{gap:10px}.feature .getPack,.feature .secondary{padding-inline:14px}
+ .featureCopy{padding-left:28px}.feature p{font-size:15px}
+ #marketNav{gap:14px}.mast .brand{font-size:19px}
+ .bar .backMarket{font-size:13px}
+}
+@media(max-width:760px){
+ .mast{flex-wrap:wrap;height:auto;gap:11px;padding:12px 0}
+ #marketNav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;border-top:1px solid #2b3a44;background:#0e161df7;padding:5px 0 calc(5px + env(safe-area-inset-bottom));height:auto;gap:0;backdrop-filter:blur(14px)}
+ #marketNav a,#marketNav a[data-nav=search]{flex:1;display:flex;flex-direction:column;gap:3px;padding:6px 0 4px;font-size:12px;height:auto}
+ #marketNav a[aria-current=page]:after{display:none}
+ #marketNav b{position:absolute;right:12%;top:0}
+ #marketNav .icon{display:block;width:21px;height:21px}
+ #market{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ #toast{bottom:calc(87px + env(safe-area-inset-bottom))}
+ #marketInstall{margin-left:auto}
+ #skillSearch{flex-basis:100%;order:3;max-width:none;height:42px}
+ #query{font-size:16px}
+ .feature{min-height:234px;border-radius:18px}
+ .featureCopy{padding:23px;width:60%}
+ .feature h1 button{font-size:29px}
+ .feature .moreExample{display:none}
+ .feature .sActions{margin-top:16px}
+ .feature .secondary,.feature .getPack{min-height:40px;font-size:14px}
+ .sHeading{margin:24px 0 15px}
+ .sHeading h1{font-size:24px}
+ .sFilters{gap:9px;margin-bottom:12px}
+ .sListHead{margin:21px 0 12px}
+ .sListHead h2{font-size:21px}
+ .sPreview .sSave{width:39px;min-height:39px}
+ .sFoot .getPack{min-height:40px}
+ .kind{gap:6px}
+ .kind button{padding-inline:12px}
+ #spot{margin-top:16px}
+ .sDetail{padding:17px}
+ .sTop{padding:9px 16px}
+ .sDetail h2{font-size:22px}
+ .sDetail .sActions{gap:7px}
+ .sDetail button,.sDetail a{padding-inline:10px}
+ #repoApp .bar{gap:8px}
+}
+@media(max-width:610px){
+ .sGrid{grid-template-columns:1fr;gap:18px}
+ .sPreview{height:clamp(138px,41vw,198px)}
+ .sContent{padding:15px 17px}
+ .feature{min-height:237px;flex-direction:column;align-items:stretch}
+ .featureCopy{width:100%;padding:19px 18px 20px;pointer-events:none}
+ .featureCopy button{pointer-events:auto}
+ .featureLabel{font-size:11px}
+ .featureCopy h1{margin:14px 0 5px}
+ .feature h1 button{font-size:clamp(21px,6vw,28px)}
+ .feature p{font-size:13px;width:61%;line-height:1.65;min-height:65px}
+ .featureArt{height:60%;width:46%;right:-1.3%;top:12%}
+ .featureArt svg{transform:scale(1.02)}
+ .heroControls{right:13px;bottom:22px}
+ .heroControls button{width:34px;min-height:34px}
+ .feature .sActions{margin-top:16px;gap:8px}
+ .feature .secondary,.feature .getPack{padding-inline:13px;font-size:13px}
+ .sListHead h2{font-size:20px}
+ .sFilters .kind{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+ .sFilters .kind button{flex-shrink:0}
+ .sFilters{display:block}.sFilters .sCheck{margin-top:7px}
+ #reels{height:94dvh;max-width:100vw;width:100%;margin:auto 0 0}
+ .reelBody{flex:1}
+ .stepper{padding:10px 13px calc(13px + env(safe-area-inset-bottom))}
+ .sDetail .sActions{margin:12px 0}.sDetail .secondary,.sDetail .getPack{font-size:13px}
+ .sDetail .example p{font-size:13px}
+ #repoApp .bar .brand{font-size:0;gap:0}
+ #repoApp .bar .tools{flex:1;justify-content:space-between}
+ .kitBuild input{width:149px}.kitBuild button{font-size:13px;padding-inline:10px}
+}
+@media(max-width:360px){
+ .featureCopy{padding:16px 12px}
+ .feature .sActions{gap:6px}
+ .feature .getPack,.feature .secondary{padding-inline:9px}
+ .heroControls{gap:4px;right:8px;bottom:18px}
+ .heroControls button{width:30px;min-height:35px}
+ .featureArt{width:45%;right:-1%}
+ .sDetail .secondary,.sDetail .getPack{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ #market *{transition:none}
+}

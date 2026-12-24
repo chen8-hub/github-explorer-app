@@ -1,12 +1,14 @@
 import { cp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
 import { iconPng } from "./icon-png.mjs";
 import { skyline } from "./skyline.mjs";
+import { buildPacks } from "./pack-skills.mjs";
 const out = new URL("../dist-web/",import.meta.url);
 const dst = path => new URL(path,out);
 const src = path => new URL("../"+path,import.meta.url);
 await rm(out,{recursive:true,force:true});
 await mkdir(dst("icons/"),{recursive:true});
-for (const file of ["src","manifest.webmanifest","sw.js","data/seed.json","data/translations.json"]) {
+await buildPacks();
+for (const file of ["src","manifest.webmanifest","sw.js","data/seed.json","data/translations.json","data/skill-sources.json"]) {
   await cp(src(file),dst(file),{recursive:true});
 }
 try {

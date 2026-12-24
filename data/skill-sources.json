@@ -376,7 +376,13 @@
       "id": "react-view-transitions",
       "files": 9,
       "hasScripts": false,
-      "hasZip": true
+      "hasZip": true,
+      "profile": {
+        "blob": "02fe6393105985130408cab4ad07deee8f17411f",
+        "summary": "Guide for implementing smooth, native-feeling animations using React's View Transition API (ViewTransition component, addTransitionType, and CSS view transition pseudo-elements).",
+        "usage": "Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js.",
+        "summaryZh": "使用 React 视图转换 API 来实施光滑、本地感觉动画的指南( View Transition 组件, 添加 TransictionType 和 CSS 查看过渡假元素 ) 。"
+      }
     },
     {
       "repo": "vercel-labs/agent-skills",

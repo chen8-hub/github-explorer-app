@@ -19,7 +19,7 @@ export function validZh(source, text) {
   return (source.match(/\d+/g) || []).sort().join(",") === (text.match(/\d+/g) || []).sort().join(",");
 }
 
-function localModel(descriptions) {
+export function localModel(descriptions) {
   const env = {};
   for (const name of ["PATH", "SYSTEMROOT", "TMP", "TEMP", "TMPDIR", "TRANSLATOR_MODEL_DIR"]) {
     if (process.env[name]) env[name] = process.env[name];

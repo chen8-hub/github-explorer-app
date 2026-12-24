@@ -1,3 +1,5 @@
+import {authorText,autoGuide,curatedGuide} from "./skill-guides.js";
+
 // 编辑精选的任务说明与示例。任务词用于本地检索，不向网络发送。
 const originals = [
   ["video-storyboard","短视频分镜脚本","内容创作","film","把一句创意写成逐秒分镜，画面、旁白和转场一起安排。","视频 短片 拍宣传片 产品宣传片 宣传片 分镜 脚本 剪辑 拍摄 口播 抖音 旁白 广告 电影 storyboard vlog","给一款读书 App 拍 30 秒宣传片。第一帧是一个黑点，突出每天坚持读十分钟。","0–3 秒　黑点变成时钟指针。\n3–8 秒　地铁进站，乘客翻开手机里的书。\n旁白　等一班车，够读完两页。"],
@@ -48,11 +50,16 @@ export function sourceEntry(s) {
   if(!s || (!vercel && s.repo!=="anthropics/skills") || typeof s.id!=="string" ||
     s.id.length>64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id) || s.path!=="skills/"+s.id ||
     typeof s.ref!=="string" || !/^(main|[0-9a-f]{40})$/.test(s.ref)) return null;
-  const [title,group,art,desc,tags]=Object.hasOwn(thirdParty,s.id) ? thirdParty[s.id] :
-    [s.id,"其他","code","查看作者提供的技能说明、适用环境和所需文件。",s.id.replaceAll("-"," ")];
+  const key=(vercel?"vercel-":"anthropic-")+s.id;
+  const profile=authorText(s.profile);
+  const known=curatedGuide(key,vercel?"vercel":"anthropic");
+  const auto=autoGuide(s.id,profile);
+  const guide=known || auto.guide;
+  const [title,group,art,desc,tags]=known && Object.hasOwn(thirdParty,s.id) ? thirdParty[s.id] :
+    [s.id,auto.group,auto.art,auto.desc,auto.tags];
   const url="https://github.com/"+s.repo+"/tree/"+s.ref+"/"+s.path;
   return {
-    key:(vercel?"vercel-":"anthropic-")+s.id, id:s.id,title,group,art,desc,tags,
+    key,id:s.id,title,group,art,desc:profile?.revised && profile.summaryZh || desc,tags,guide,profile,prompt:guide.prompt,
     author:vercel?"Vercel":"Anthropic",repo:s.repo,ref:s.ref,url,
     count:Number.isSafeInteger(s.files)&&s.files>0?s.files:null,hasScripts:s.hasScripts===true,
     repoZip:"https://codeload.github.com/"+s.repo+"/zip/"+s.ref,
@@ -65,7 +72,17 @@ export function getSkills(index,sources) {
   const items=new Map();
   for(const [id,title,group,art,desc,tags,prompt,example] of originals) {
     if(!packs.has(id))continue;
-    items.set(id,{key:id,id,title,group,art,desc,tags,prompt,example,author:"集市原创",pack:packs.get(id)});
+    const pack=packs.get(id);
+    const guide=curatedGuide(id,"local") || autoGuide(id,authorText({summary:pack.description})).guide;
+    items.set(id,{key:id,id,title,group,art,desc,tags,prompt,example,guide,author:"集市原创",pack});
+  }
+  for(const [id,pack] of packs) {
+    if(items.has(id)||typeof id!=="string"||id.length>64||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))continue;
+    const profile=authorText({summary:pack.description});
+    if(!profile)continue;
+    const auto=autoGuide(id,profile);
+    const heading=pack.files["SKILL.md"].match(/^#\s+(.{1,60})$/m)?.[1];
+    items.set(id,{key:id,id,title:heading||id,...auto,prompt:auto.guide.prompt,author:"集市原创",pack});
   }
   if(sources?.version===1 && Array.isArray(sources.sources)) for(const raw of sources.sources){
     const x=sourceEntry(raw);if(x)items.set(x.key,x);
@@ -81,11 +98,20 @@ export function skillSearch(rows,raw) {
   const words=plain.split(/[\s，。？!、,.?！]+/u).filter(Boolean).map(cleanSkillText);
   return rows.map(item=>{
     const text=cleanSkillText([item.id,item.title,item.desc,item.author,item.group,item.tags,item.repo].join(" "));
+    const g=item.guide, p=item.profile;
+    const details=cleanSkillText([g?.keywords,g?.scenes?.join(" "),g?.input,g?.output,g?.ability,
+      item.pack?.description,p?.summary,p?.summaryZh,p?.usage,p?.usageZh].join(" "));
     let score=text.includes(q)?100:0;
+    if(details.includes(q))score+=16;
+    if(g?.scenes.some(s=>cleanSkillText(s)===q))score+=120;
     if(words.length>1 && words.every(word=>text.includes(word)))score+=30;
+    else if(words.length>1 && words.every(word=>text.includes(word)||details.includes(word)))score+=14;
     if(cleanSkillText(item.title).includes(q))score+=50;
     for(const tag of new Set(item.tags.split(" "))){
       if(tag.length>=2 && q.includes(tag)) score+=tag.length*3;
+    }
+    for(const tag of new Set((g?.keywords||"").toLowerCase().split(" "))){
+      if(tag.length>=2 && q.includes(tag))score+=tag.length*2;
     }
     return {item,score};
   }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).map(r=>r.item);

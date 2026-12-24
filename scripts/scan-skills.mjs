@@ -1,5 +1,6 @@
-// Actions 中只读取仓库信息、默认分支提交和目录树。不会下载或执行第三方 Skill。
-import { readFile, rename, writeFile } from "node:fs/promises";
+// Actions 只读取公开目录与发生变化的 SKILL.md，不运行第三方内容。
+import { appendFile, readFile, rename, writeFile } from "node:fs/promises";
+import { refreshProfiles, translateProfiles, translationQueueForSkills, validateProfile } from "./skill-profiles.mjs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
@@ -21,7 +22,8 @@ export function validateSources(data, allowSeeds = false) {
   for (const item of data.sources) {
     const {repo, ref, id, path, files, hasScripts, hasZip} = item ?? {};
     const seed = allowSeeds && ref === "main";
-    if (!repos.includes(repo) || Object.keys(item).length !== (seed && hasZip === undefined ? 6 : 7) ||
+    if (item && Object.hasOwn(item,"profile")) validateProfile(item.profile);
+    if (!repos.includes(repo) || Object.keys(item).length !== (seed && hasZip === undefined ? 6 : 7) + (item.profile ? 1 : 0) ||
         (!(seed && hasZip === undefined) && typeof hasZip !== "boolean") ||
         (hasZip && repo !== "vercel-labs/agent-skills") ||
         !validId(id) || path !== "skills/" + id || seen.has(repo + "/" + path) ||
@@ -40,7 +42,7 @@ export function validateSources(data, allowSeeds = false) {
 }
 
 // 仅识别两个可信来源共同采用的 skills/<名称>/SKILL.md 结构，跳过示例、软链接等。
-function scanTree(repo, ref, treeSha, result) {
+function scanTree(repo, ref, treeSha, result, entries) {
   if (result?.sha !== treeSha || result.truncated !== false || !Array.isArray(result.tree) ||
       !result.tree.length || result.tree.length > MAX_TREE) throw new Error(repo + " 目录树不完整");
   const byId = new Map(), seen = new Set(), archives = new Set();
@@ -57,7 +59,10 @@ function scanTree(repo, ref, treeSha, result) {
     const item = byId.get(id) ?? {files:0, hasScripts:false, entry:false};
     item.files++;
     if (rest.length === 1 && rest[0] === "SKILL.md" && Number.isSafeInteger(row.size) &&
-        row.size > 0 && row.size <= 256 * 1024) item.entry = true;
+        row.size > 0 && row.size <= 256 * 1024) {
+      item.entry = true;
+      entries.set(repo + "/skills/" + id, row.sha);
+    }
     // 这是目录线索，不能据此判定文件安全性或确认可独立安装。
     if (row.mode === "100755" || rest.includes("scripts") ||
         /\.(?:[cm]?[jt]s|py|rb|sh|bash|zsh|ps1|bat|cmd|exe)$/i.test(rest.at(-1))) item.hasScripts = true;
@@ -88,8 +93,17 @@ async function readResponse(response, limit) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
-// 每个来源三次只读请求，串行且间隔至少一秒。限流、网络异常时本轮不写文件。
-export async function scanSkills({request, wait = sleep, token, file = catalog}) {
+async function saveCatalog(file, data, original) {
+  validateSources(data);
+  const next = JSON.stringify(data, null, 2) + "\n";
+  if (next === original) return;
+  const temp = new URL(file.href + ".tmp");
+  await writeFile(temp, next, {flag:"wx"});
+  await rename(temp, file);
+}
+
+// 每个来源三次目录请求，另按需读取简介。全程串行，限流、网络异常时不覆盖原文件。
+export async function scanSkills({request, wait = sleep, token, file = catalog, profiles = true}) {
   const original = await readFile(file, "utf8");
   const previous = JSON.parse(original);
   validateSources(previous, true);
@@ -104,7 +118,7 @@ export async function scanSkills({request, wait = sleep, token, file = catalog})
     });
     return readResponse(res, limit);
   }
-  const sources = [];
+  const sources = [], entries = new Map();
   for (const repo of repos) {
     const meta = await get(repo);
     const branch = meta?.default_branch;
@@ -113,19 +127,16 @@ export async function scanSkills({request, wait = sleep, token, file = catalog})
     const commits = await get(repo + "/commits?" + new URLSearchParams({sha:branch, per_page:"1"}));
     const ref = commits?.[0]?.sha, tree = commits?.[0]?.commit?.tree?.sha;
     if (!validSha(ref) || !validSha(tree)) throw new Error(repo + " 无法确认版本");
-    const rows = scanTree(repo, ref, tree, await get(repo + "/git/trees/" + tree + "?recursive=1", 8 * 1024 * 1024));
+    const rows = scanTree(repo, ref, tree, await get(repo + "/git/trees/" + tree + "?recursive=1", 8 * 1024 * 1024), entries);
     const oldCount = previous.sources.filter(row => row.repo === repo).length;
     if (rows.length < oldCount * 0.7) throw new Error(repo + " 收录数量下降超过 30%");
     sources.push(...rows);
   }
-  const data = {version:1, sources};
-  validateSources(data);
-  const next = JSON.stringify(data, null, 2) + "\n";
-  if (next !== original) {
-    const temp = new URL(file.href + ".tmp");
-    await writeFile(temp, next, {flag:"wx"});
-    await rename(temp, file);
+  if (profiles) {
+    const changed = await refreshProfiles(sources, previous.sources, entries, get);
+    console.log("新增或更新了 " + changed + " 个 Skill 的作者说明。");
   }
+  await saveCatalog(file, {version:1, sources}, original);
   return sources.length;
 }
 
@@ -134,7 +145,19 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     validateSources(JSON.parse(await readFile(process.argv[3], "utf8")));
   } else {
     if (process.env.GITHUB_ACTIONS !== "true") throw new Error("外部 Skill 目录只在 GitHub Actions 刷新");
-    const count = await scanSkills({request:fetch, token:process.env.GITHUB_TOKEN});
-    console.log("收录 " + count + " 个外部 Skill 目录。");
+    if (process.argv[2] === "--translate") {
+      const original = await readFile(catalog, "utf8");
+      const data = JSON.parse(original);
+      validateSources(data);
+      const done = await translateProfiles(data.sources);
+      await saveCatalog(catalog, data, original);
+      console.log("已补译 " + done + " 段作者说明，剩余 " + translationQueueForSkills(data.sources).length + " 段。");
+    } else {
+      const count = await scanSkills({request:fetch, token:process.env.GITHUB_TOKEN});
+      const {sources} = JSON.parse(await readFile(catalog,"utf8"));
+      const pending = translationQueueForSkills(sources).length;
+      console.log("收录 " + count + " 个外部 Skill 目录，待译 " + pending + " 段。");
+      if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, "pending="+pending+"\n");
+    }
   }
 }

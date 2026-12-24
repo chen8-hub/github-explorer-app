@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const input = new URL("../dist-web/", import.meta.url);
 const output = new URL("../dist/skill-market.html", import.meta.url);
-const modules = ["lib","catalog","icons","skill-zip","skill-data","cover","market","app"];
+const modules = ["lib","catalog","icons","skill-zip","original-guides","anthropic-guides","vercel-guides",
+  "skill-guides","skill-data","cover","market","app"];
 const snapshots = ["data/seed.json","data/repos.json","data/translations.json","data/skill-sources.json","packs/index.json"];
 const read = async path => (await readFile(new URL(path, input), "utf8")).replace(/\r\n?/g, "\n");
 const base64 = async path => (await readFile(new URL(path, input))).toString("base64");

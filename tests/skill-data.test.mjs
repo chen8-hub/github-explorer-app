@@ -101,6 +101,46 @@ test("按类别查找不会漏掉该类，按作者查找可覆盖动态目录",
   }
 });
 
+test("已有讲解包含真实场景、材料、结果、边界和可复制的提问，完整场景能搜回该技能",()=>{
+  for(const item of rows){
+    const guide=item.guide;
+    assert.ok(guide?.ability && item.prompt,item.key);
+    if(guide.auto) continue;
+    assert.equal(new Set(guide.scenes).size,3,item.key);
+    for(const field of ["ability","input","output","limit","keywords"]){
+      assert.ok(guide[field].trim().length>=8,item.key+" 的 "+field);
+    }
+    for(const scene of guide.scenes){
+      assert.equal(skillSearch(rows,scene)[0]?.key,item.key,scene);
+    }
+  }
+  for (const [q,k] of [["群聊里反复改期，谁负责交接","meeting-actions"],["想给扫描件做文字识别","anthropic-pdf"],
+    ["供应商报价比价","research-compare"],["月底对账","spreadsheet-check"]]){
+    if(rows.some(x=>x.key===k))assert.equal(skillSearch(rows,q)[0]?.key,k,q);
+  }
+});
+
+test("未收录过的 Skill 从作者说明生成卡片，译文和场景可搜索，保留原文",()=>{
+  const profile={summary:"Review invoice totals.",usage:"Use before reimbursement.",
+    summaryZh:"核对发票金额。",usageZh:"报销前复查明细。"};
+  const raw={...upstream,id:"invoice-review",path:"skills/invoice-review",profile};
+  const entry=sourceEntry(raw);
+  assert.equal(entry.desc,profile.summaryZh);
+  assert.equal(entry.group,"办公效率");
+  assert.equal(entry.guide.auto,true);
+  assert.deepEqual(entry.guide.scenes,[profile.usageZh]);
+  for(const q of ["复查明细","reimbursement"])assert.equal(skillSearch([entry],q)[0],entry);
+  assert.equal(sourceEntry({...raw,profile:{summary:profile.summary}}).desc,profile.summary);
+  const updated=sourceEntry({...upstream,profile:{...profile,revised:true}});
+  assert.equal(updated.desc,profile.summaryZh);
+  assert.equal(updated.guide.scenes.length,3);
+  const pack={...index.packs[0],id:"new-local",description:"整理出差报销发票。"};
+  const [local]=getSkills({version:1,packs:[pack]},null);
+  assert.equal(local.desc,pack.description);
+  assert.equal(local.key,"new-local");
+  assert.ok(local.guide.auto && local.prompt);
+});
+
 test("所有卡片及缺少本地简介的新条目都能生成封面，渐变引用独立",()=>{
   const seen = new Set();
   const unknown = sourceEntry({...upstream,id:"future-skill",path:"skills/future-skill",hasZip:false});

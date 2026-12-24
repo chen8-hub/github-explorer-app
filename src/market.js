@@ -55,14 +55,44 @@ export function startShop({request,storage,toast,esc,native}){
       </div>
       <div class="sContent"><h2><button data-open="${item.key}">${esc(item.title)}</button></h2>
       <p>${esc(item.desc)}</p>
+      ${item.guide.scenes.length?`<button class="sceneLink" data-open="${item.key}"><span>比如</span><span>${esc(item.guide.scenes[0])}</span>${icon("arrow")}</button>`:""}
       <div class="sFoot"><span>${mark?`<label class="sCheck"><input type="checkbox" data-select="${item.key}" ${selected.has(item.key)?"checked":""}>打包</label>`:
         `${origin(item)}<i>·</i>${changed?"有更新":tag(item)}`}</span>${primary(item)}</div></div>
     </article>`;
   }
   const closeBtn=`<button data-dismiss-skill aria-label="关闭详情">${icon("close")}</button>`;
-  function preview(item){
-    if(!item.pack)return `<div class="sourceLine">${icon("code")}<span>${esc(item.repo)} / ${esc(item.id)}</span></div>`;
-    return `<div class="example"><small>示例输入</small><p>${esc(item.prompt)}</p><small>输出片段</small><p>${esc(item.example)}</p></div>`;
+  function guidePreview(item){
+    const g=item.guide;
+    return `<div class="example reelGuide">
+      ${g.scenes.length?`<small>适合这样的需求</small><p>${esc(g.scenes[0])}</p>`:""}
+      <small class="reelInput">${g.auto?"建议准备":"需要准备"}</small><p class="reelInput">${esc(g.input)}</p>
+      <small>${g.auto?"可以这样问":"能得到什么"}</small><p>${esc(g.output)}</p>
+    </div>`;
+  }
+  function authorNote(item){
+    const p=item.profile;
+    if(!p)return "";
+    const zh=[p.summaryZh,p.usageZh].filter(Boolean);
+    return `<details class="authorNote"${p.revised?" open":""}>
+      <summary>${p.revised?"作者说明已更新 · 请以最新原文为准":"作者说明 · 自动同步"}${zh.length?" · 含机器翻译":""}</summary>
+      ${zh.length?`<p>${esc(zh.join(" "))}</p><small>原文</small>`:""}
+      <p>${esc([p.summary,p.usage].filter(Boolean).join(" "))}</p>
+    </details>`;
+  }
+  function guideDetail(item){
+    const g=item.guide;
+    return `<section class="sGuide">
+      ${g.scenes.length?`<h3>${g.auto?"作者补充说明":"适合哪些场景"}</h3>
+      <ul>${g.scenes.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
+      <dl class="guideFacts"><dt>${g.auto?"建议准备":"需要准备"}</dt><dd>${esc(g.input)}</dd>
+        <dt>${g.auto?"可以追问":"能得到"}</dt><dd>${esc(g.output)}</dd>
+        <dt>使用提醒</dt><dd>${esc(g.limit)}</dd></dl>
+      <div class="example"><div class="exampleHead"><small>试试这样问</small>
+        <button data-copy-prompt="${item.key}" aria-label="复制示例提问">复制示例</button></div>
+        <p>${esc(item.prompt)}</p>
+        ${item.example?`<small>输出片段</small><p>${esc(item.example)}</p>`:""}</div>
+      ${item.profile?.revised?"":authorNote(item)}
+    </section>`;
   }
   const feedBtn=()=>`<button class="sBrowse secondary" data-swipe>${icon("stack")}刷一刷</button>`;
   const num=n=>String(n).padStart(2,"0");
@@ -162,10 +192,11 @@ export function startShop({request,storage,toast,esc,native}){
       <p class="sHint">${esc(item.repo)} · ${item.ref==="main"?"默认分支":esc(item.ref.slice(0,9))}${item.count?` · ${item.count} 个文件`:""}</p>
       <div class="sActions">${item.zip?ext(item.url,"查看目录","secondary"):""}${ext(item.repoZip,icon("download")+"下载整个仓库 ZIP","secondary")}</div>`;
     sheet.innerHTML=`<div class="sTop"><span>${origin(item)}　/　${esc(item.group)}</span>${closeBtn}</div>
-      <div class="sDetail"><h2 id="skillTitle">${esc(item.title)}</h2><p>${esc(item.desc)}</p>
+      <div class="sDetail"><h2 id="skillTitle">${esc(item.title)}</h2><p>${esc(item.guide.ability)}</p>
+        ${item.profile?.revised?authorNote(item):""}
         <div class="sHint">${p?`独立 ZIP · ${(p.size/1024).toFixed(1)} KB · MIT · 纯文本，无附带脚本`:srcMsg}</div>
         <div class="sActions">${primary(item)}${saveButton(item,true)}<button class="secondary" data-share-one="${item.key}">${icon("share")}分享</button></div>
-        ${preview(item)}${install}</div><div class="sFeedback" role="status" hidden></div>`;
+        ${guideDetail(item)}${install}</div><div class="sFeedback" role="status" hidden></div>`;
     if(!sheet.open)sheet.showModal();
     sheet.scrollTop=0;
   }
@@ -187,9 +218,9 @@ export function startShop({request,storage,toast,esc,native}){
         <div class="reelPreview art-${item.art}">${skillCover(item)}</div>
         <div class="sDetail">
           <div class="sHint">${item.group}　·　${origin(item)}　·　${tag(item)}</div>
-          <h2>${esc(item.title)}</h2><p>${esc(item.desc)}</p>
+          <h2>${esc(item.title)}</h2><p class="reelDesc">${esc(item.desc)}</p>
           <div class="sActions">${primary(item)}${saveButton(item,true)}<button class="secondary" data-peek="${item.key}">详情</button></div>
-          ${preview(item)}
+          ${guidePreview(item)}
         </div>
       </div>
       <div class="stepper"><button class="secondary" data-reel="-1">${icon("left")}上一个</button><span>上下滑动切换</span><button class="secondary" data-reel="1">下一个${icon("right")}</button></div>
@@ -246,6 +277,12 @@ export function startShop({request,storage,toast,esc,native}){
     try{await navigator.clipboard.writeText(txt);notice(isFile?"清单码已复制，粘贴到集市搜索框即可打开":"清单链接已复制")}
     catch{window.prompt(isFile?"复制清单码，粘贴到集市搜索框即可打开":"复制清单链接",txt)}
   }
+  async function copyPrompt(key){
+    const text=items.get(key)?.prompt;
+    if(!text)return;
+    try{await navigator.clipboard.writeText(text);notice("示例已复制，替换成自己的材料就能提问")}
+    catch{window.prompt("复制这段示例提问",text)}
+  }
   function keep(){
     const ok=saveLocal("saved",[...saved])&&saveLocal("groups",groups);
     navState();return ok;
@@ -284,6 +321,7 @@ export function startShop({request,storage,toast,esc,native}){
     else if(d.authorzip)record([items.get(d.authorzip)]);
     else if(d.kind){filter=d.kind;collection()}
     else if(d.shareOne)share([items.get(d.shareOne)]);
+    else if(d.copyPrompt)copyPrompt(d.copyPrompt);
     else if(d.example){query.value=d.example;findSkills()}
     else if(d.kit){group=+d.kit;selected.clear();collection()}
     else if(d.reel)drawReel(atReel+Number(d.reel));
@@ -358,6 +396,18 @@ export function startShop({request,storage,toast,esc,native}){
     const [packs,sources]=await Promise.all(["packs/index.json","data/skill-sources.json"].map(url=>request(url).catch(()=>null)));
     rows=getSkills(packs,sources);
     items=new Map(rows.map(x=>[x.key,x]));
+    if(native)refreshSources(packs);
+  }
+  async function refreshSources(packs){
+    // 安装版先用随包目录；只刷新公开数据，不更新本地可执行文件。
+    try{
+      const remote=await request("https://chen8-hub.github.io/github-explorer-app/data/skill-sources.json");
+      const fresh=getSkills(packs,remote);
+      if(!fresh.some(x=>x.url)||fresh.length!==fresh.filter(x=>x.pack).length+remote.sources.length)return;
+      if(sheet.open||reels.open)return;
+      rows=fresh;items=new Map(rows.map(x=>[x.key,x]));
+      if(active&&page)collection();
+    }catch{}
   }
   async function navigate(enabled){
     active=enabled;

@@ -22,7 +22,7 @@ async function fixture(t, data = seed) {
   const read = () => readFile(file, "utf8");
   const urls = [], delays = [];
   const scan = (override = () => {}) => scanSkills({
-    file, token:"unit-test", wait:ms => delays.push(ms),
+    file, profiles:false, token:"unit-test", wait:ms => delays.push(ms),
     request(url, options) {
       assert.equal(url.origin, "https://api.github.com");
       assert.equal(options.redirect, "error");

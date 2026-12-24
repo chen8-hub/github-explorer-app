@@ -1,10 +1,14 @@
-name: 更新外部 Skill 目录
+name: 更新 Skill 目录与中文介绍
 on:
   push:
     branches: [main]
     paths:
       - .github/workflows/scan-skills.yml
       - scripts/scan-skills.mjs
+      - scripts/skill-profiles.mjs
+      - scripts/translate.mjs
+      - scripts/translate.py
+      - scripts/translation-requirements.txt
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
@@ -20,7 +24,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,11 +33,24 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: node --test tests/scan-skills.test.mjs
-      - name: 扫描已选仓库中的 Skill 目录
+      - run: node --test tests/scan-skills.test.mjs tests/skill-profiles.test.mjs
+      - name: 扫描目录并增量更新作者说明
+        id: scan
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/scan-skills.mjs
+      - name: 仅对待译片段运行英译中模型
+        id: translate
+        if: steps.scan.outputs.pending != '0'
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/translator"
+          "$RUNNER_TEMP/translator/bin/python" -m pip install --only-binary=:all: --require-hashes -r scripts/translation-requirements.txt
+          TRANSLATOR_PYTHON="$RUNNER_TEMP/translator/bin/python" node scripts/scan-skills.mjs --translate
+      - if: steps.translate.outcome == 'failure'
+        run: echo "::warning::保留作者原文和已确认的译文，下次同步继续补译。"
+      - run: node scripts/scan-skills.mjs --check data/skill-sources.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: skill-sources
@@ -67,11 +84,11 @@ jobs:
           src="$RUNNER_TEMP/skill-sources/skill-sources.json"
           test -f "$src"
           test ! -L "$src"
-          test "$(stat -c '%s' "$src")" -lt 524288
+          test "$(stat -c '%s' "$src")" -lt 3145728
           node scripts/scan-skills.mjs --check "$src"
           # 等待期间如有无关提交则基于最新 main 合入。目录或扫描逻辑变化时停止。
           git fetch --depth=1 origin main
-          git diff --quiet HEAD FETCH_HEAD -- data/skill-sources.json scripts/scan-skills.mjs .github/workflows/scan-skills.yml
+          git diff --quiet HEAD FETCH_HEAD -- data/skill-sources.json scripts/scan-skills.mjs scripts/skill-profiles.mjs scripts/translate.* scripts/translation-requirements.txt .github/workflows/scan-skills.yml
           git checkout --detach FETCH_HEAD
           test ! -L data
           test ! -L data/skill-sources.json
@@ -83,7 +100,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: 更新外部 Skill 目录" -- data/skill-sources.json
+          git commit -m "chore: 自动同步 Skill 目录与作者说明" -- data/skill-sources.json
           git push origin HEAD:refs/heads/main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

@@ -14,7 +14,9 @@ function validTranslation(source, text) {
   if (!safe(text) || !validZh(source,text)) return false;
   const normalized = s=>s.toLowerCase().replace(/\s+/gu,"");
   const value=normalized(text);
-  return (source.match(terminology)||[]).every(term=>value.includes(normalized(term)));
+  const identifiers=source.match(/\b[a-z]+[A-Z][a-zA-Z]*\b/g)||[];
+  return identifiers.every(term=>text.includes(term)) &&
+    (source.match(terminology)||[]).every(term=>value.includes(normalized(term)));
 }
 
 export function validateProfile(p) {

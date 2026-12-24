@@ -208,4 +208,7 @@ test("保留 JSX 组件名，拒绝把技术名词译成普通词，等待后续
   const rows=[{profile}];
   assert.equal(await translateProfiles(rows,()=>["使用反应和视图转换实现页面动画。"]),0);
   assert.equal(await translateProfiles(rows,()=>["使用 React ViewTransition 实现页面动画。"]),1);
+  const code=[{profile:{summary:"Use addTransitionType for navigation."}}];
+  assert.equal(await translateProfiles(code,()=>["使用添加转换类型来导航。"]),0);
+  assert.equal(await translateProfiles(code,()=>["使用 addTransitionType 设置导航动画。"]),1);
 });

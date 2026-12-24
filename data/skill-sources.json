@@ -381,7 +381,8 @@
         "blob": "02fe6393105985130408cab4ad07deee8f17411f",
         "summary": "Guide for implementing smooth, native-feeling animations using React's View Transition API (ViewTransition component, addTransitionType, and CSS view transition pseudo-elements).",
         "usage": "Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js.",
-        "summaryZh": "使用 React 视图转换 API 来实施光滑、本地感觉动画的指南( View Transition 组件, 添加 TransictionType 和 CSS 查看过渡假元素 ) 。"
+        "summaryZh": "介绍如何用 React 的视图过渡 API 实现流畅的动画，涉及 ViewTransition 组件、addTransitionType 和 CSS 视图过渡伪元素。",
+        "usageZh": "适用于页面跳转、共享元素、组件进出、列表重排、前进和返回等动效，也可用于在 Next.js 中接入视图过渡。"
       }
     },
     {

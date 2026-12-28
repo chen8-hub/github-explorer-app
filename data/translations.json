@@ -8885,8 +8885,8 @@
     "machine": true
   },
   "sickn33/agentic-awesome-skills": {
-    "source": "3,967+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-    "zh": "3 967+ 克洛德代码、 代码、 库尔索 和 Gemini CLI 的可重复使用的 AI 代理技能。 AAS Core 添加了本地目录发现、 代理所有选择和计划预览 。 CLI、 MCP 和插件 。",
+    "source": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+    "zh": "4 009+ 可重复使用的 AI 代理技能, 用于 Claude 代码、 代码、 Cursor 和 Gemini  CLI 。 AAS Core 添加了本地目录发现、 代理所有选择和计划预览 。 CLI、 MCP 和插件 。",
     "machine": true
   },
   "aymericdamien/TensorFlow-Examples": {
@@ -9600,8 +9600,8 @@
     "machine": true
   },
   "blakeblackshear/frigate": {
-    "source": "NVR with realtime local object detection for IP cameras",
-    "zh": "为 IP 相机实时检测本地物体的 NVR",
+    "source": "Network video recorder (NVR) with realtime local object detection for IP cameras",
+    "zh": "网络录像机(NVR),配有IP摄像头的实时局部物体探测",
     "machine": true
   },
   "webadderallorg/Recordly": {
@@ -12780,8 +12780,8 @@
     "machine": true
   },
   "Albert-Weasker/niubigeo": {
-    "source": "Zero-backend GEO CLI, TypeScript SDK & AI visibility workbench for niubigeo.ai (Cloud SaaS + Platform API + Global Human AI Testing).",
-    "zh": "用于 niubigeo.ai (Cloud SaaS+平台 API+全球人类人工智能测试)的零后端 GEO CLI, TypeScript SDK & AI 可见度工作台。",
+    "source": "Open-source GEO & AI visibility CLI, TypeScript SDK, GitHub Action & B2B lead finder for ChatGPT, Perplexity, Claude, Gemini & Asian AI (niubigeo.ai).",
+    "zh": "开放源码的GEO和AI可见度 CLI, TypeScript SDK, GitHub Action & B2B 首席查找器, 用于聊天GPT, Perplisity, Claude, Gemini 和 Asia AI (niubigeo.ai)。",
     "machine": true
   },
   "blinkospace/blinko": {
@@ -13695,8 +13695,8 @@
     "machine": true
   },
   "feder-cr/Jobs_Applier_AI_Agent": {
-    "source": "AIHawk: AI job application bot, automated job search, job hunting, auto-apply to resume-matching jobs while you sleep.",
-    "zh": "AIHawk: AI 工作申请程序、 自动求职、 求职、 自动申请在睡觉时恢复匹配工作 。",
+    "source": "AIHawk: AI job application bot. Finds jobs that match your resume and fills in the applications. You read each one and press send.",
+    "zh": "AIHawk: AI 工作应用程序。 找到符合您简历的工作并填满应用程序。 您读取每个应用程序并按发件人 。",
     "machine": true
   },
   "adobe/brackets": {
@@ -22060,8 +22060,8 @@
     "machine": true
   },
   "lvgl/lvgl": {
-    "source": "A free and full-featured embedded UI library for small MCUs and 3D-capable MPUs. Build UIs with LVGL XML using the LVGL Pro Editor and CLI, with AI integration, Figma import, live preview, and runtime UI updates.",
-    "zh": "用于小型 MCUs 和 3D 能力 MPUs 的免费和全功能嵌入的 UI 库。 使用 LVGL Pro 编辑器和 CLI , 使用 LEGL 代理编辑器和 CPL 构建 UI , 同时使用 AI 集成、 Figma 导入、 现场预览和运行时间 UI 更新 。",
+    "source": "A free and full-featured embedded UI library for small MCUs and 3D-capable MPUs. Build UIs with LVML (LVGL XML) using the LVGL Pro Editor and CLI, with AI integration, Figma import, live preview, and runtime UI updates.",
+    "zh": "用于小型 MCUs 和 3D 能力 MPUs 的自由和全功能嵌入的 UI 库。 使用 LVGL Pro 编辑器和 CLI 构建 LVML (LVGL XML)  UI, 并使用 AI 集成、 Figma 导入、 现场预览和运行时间 UI 更新 。",
     "machine": true
   },
   "Dao-AILab/flash-attention": {
@@ -22830,8 +22830,8 @@
     "machine": true
   },
   "drduh/macOS-Security-and-Privacy-Guide": {
-    "source": "Community guide to securing and improving privacy on macOS.",
-    "zh": "社区指南,确保和改善MacOS的隐私。",
+    "source": "Community guide to improving security and privacy on macOS",
+    "zh": "改善MacOS安全和隐私的社区指南",
     "machine": true
   },
   "mkdocs/mkdocs": {
@@ -23505,8 +23505,8 @@
     "machine": true
   },
   "drduh/YubiKey-Guide": {
-    "source": "Community guide to using YubiKey for GnuPG and SSH - protect secrets with hardware crypto.",
-    "zh": "GnuPG和SSH使用YubiKey的社区指南 保护硬件加密的秘密。",
+    "source": "Community guide to using YubiKey for GPG and SSH - protect secrets with hardware crypto",
+    "zh": "GPG 和 SSH 使用 YubiKey 的社区指南 - 用硬件加密保护机密",
     "machine": true
   },
   "stenciljs/core": {
@@ -25122,6 +25122,416 @@
   "valyala/fasthttp": {
     "source": "Fast HTTP package for Go. Tuned for high performance. Zero memory allocations in hot paths. Up to 10x faster than net/http",
     "zh": "Go 快速 HTTP 软件包。 测试为高性能 。 热路的内存分配为零 。 最多比 Net/ http 更快 10x",
+    "machine": true
+  },
+  "rclone/rclone": {
+    "source": "\"rsync for cloud storage\" - Google Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Wasabi, Google Cloud Storage, Azure Blob, Azure Files, Yandex Files",
+    "zh": "“云存储同步” - 谷歌驱动器、 S3 、 投放箱、 后爆 B2 、 一个驱动器、 斯威夫特、 Hubic、 Wasabi、 谷歌云存储器、 Azure Blob、 Azure 文件、 Yandex 文件",
+    "machine": true
+  },
+  "Asabeneh/30-Days-Of-JavaScript": {
+    "source": "30 days of JavaScript programming challenge is a step-by-step guide to learn JavaScript programming language in 30 days. This challenge may take more than 100 days,  please just follow your own pace. These videos may help too: https://www.youtube.com/channel/UC7PNRuno1rzYPb1xLa4yktw",
+    "zh": "JavaScript 编程挑战的30天是一个在30天内逐步学习 JavaSchript编程语言的指南。 这个挑战可能需要100天以上, 请按您自己的速度前进。 这些视频也可能帮助 :",
+    "machine": true
+  },
+  "styled-components/styled-components": {
+    "source": "Fast, expressive styling for React. Server components, client components, streaming SSR, React Native—one API.",
+    "zh": "服务器组件、客户端组件、流式SSR、反应原生-一个API。",
+    "machine": true
+  },
+  "xyflow/xyflow": {
+    "source": "React Flow | Svelte Flow | Vue Flow - Powerful open source libraries for building node-based UIs with React (https://reactflow.dev), Svelte (https://svelteflow.dev) and Vue (https://vueflow.dev). Ready out-of-the-box and infinitely customizable.",
+    "zh": "重置流  ⁇   ⁇  Vue Flow - 用于建立基于节点的有反应的 UI 的强大开源库( Svelte (和 Vue ( 准备退出框且无限定制 ) 。",
+    "machine": true
+  },
+  "huggingface/pytorch-image-models": {
+    "source": "The largest collection of PyTorch image encoders / backbones. Including train, eval, inference, export scripts, and pretrained weights -- ResNet, ResNeXT, EfficientNet, NFNet, Vision Transformer (ViT), MobileNetV4, MobileNet-V3 & V2, RegNet, DPN, CSPNet, Swin Transformer, MaxViT, CoAtNet, ConvNeXt, and more",
+    "zh": "PyTorrch 图像编码器/主干网的最大收藏。 包括列车、 电子算术、 推断、 导出脚本和预培训重量 -- -- ResNet、 ResNET、 Res NEXT、 高效Net、 NFNet、 VVV4、 MobalNet- V3 & V2、 RegNet、 DPN、 CSPNet、 Swin 变换器、 MaxVIT、 CoAttNet、 ConvNeXt 等",
+    "machine": true
+  },
+  "img2threejs/img2threejs": {
+    "source": "Rebuild the object in a reference image as a code-only, procedural, quality-gated, animation-ready Three.js model. Token-efficient image-to-3D.",
+    "zh": "在参考图像中重建对象, 将其作为一个代码、 程序、 质量配置、 动画准备的 三. js 模型。 调制有效图像到 3D 模型 。",
+    "machine": true
+  },
+  "AlDanial/cloc": {
+    "source": "cloc counts blank lines, comment lines, and physical lines of source code in many programming languages.",
+    "zh": "Cloc 计为空白行、 注释行和源代码的物理行 在许多编程语言中 。",
+    "machine": true
+  },
+  "slimtoolkit/slim": {
+    "source": "Slim(toolkit): Don't change anything in your container image and minify it by up to 30x (and for compiled languages even more) making it secure too! (free and open source)",
+    "zh": "Slim(toolkit): 不要改变容器图像中的任何内容, 并且将其压缩到30x( 对于编译的语言则更多) , 使其安全! ! (自由和开放源码)",
+    "machine": true
+  },
+  "openobserve/openobserve": {
+    "source": "Open source observability platform for logs, metrics, traces, RUM (web, android, ios), Session replay, pipelines, SLO and LLM observability. A sophisticated, simple and highly performant alternative to Datadog, Splunk, and Elasticsearch with 140x lower storage costs and single binary deployment.",
+    "zh": "用于日志、测量仪、跟踪仪、RUM(网络、机器人、ios)、会话回放、管道、 SLO 和 LLM 观测的开放源可观测平台。 一种复杂、简单和高效的替代数据犬、 Splunk 和 Elasticsearch , 其存储成本降低140x , 且使用单一二进制。",
+    "machine": true
+  },
+  "jaredhanson/passport": {
+    "source": "Simple, unobtrusive authentication for Node.js.",
+    "zh": "简单、不侵扰的 Node. Js 认证 。",
+    "machine": true
+  },
+  "notable/notable": {
+    "source": "The Markdown-based note-taking app that doesn't suck.",
+    "zh": "马克唐式的记号应用不烂",
+    "machine": true
+  },
+  "pubkey/rxdb": {
+    "source": "The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/",
+    "zh": "本地第一个数据库 运行在每一个JS运行时间 复制与你现有的后端 - 没有供应商,没有锁定",
+    "machine": true
+  },
+  "czlonkowski/n8n-mcp": {
+    "source": "MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n instance",
+    "zh": "允许 Claude、 ChateGPT、 Cursor 和其他 AI 助手操作 n8n 的 MCP 服务器: 在任何 n8 实例上调试、 编辑、 验证、 测试和构建工作流程",
+    "machine": true
+  },
+  "usablica/intro.js": {
+    "source": "Lightweight, user-friendly onboarding tour library",
+    "zh": "轻型、方便用户的登机旅游图书馆",
+    "machine": true
+  },
+  "HyNetworks/hysteria": {
+    "source": "Hysteria is powerful, lightning-fast, and censorship-resistant open-source proxy software",
+    "zh": "歇斯底里是强大、闪电快、不受审查的开放源码代理软件",
+    "machine": true
+  },
+  "guzzle/guzzle": {
+    "source": "Guzzle, an extensible PHP HTTP client",
+    "zh": "盖格, 可扩展的 PHP HTTP 客户端",
+    "machine": true
+  },
+  "StreisandEffect/streisand": {
+    "source": "Streisand sets up a new server running your choice of WireGuard, OpenConnect, OpenSSH, OpenVPN, Shadowsocks, sslh, Stunnel, or a Tor bridge. It also generates custom instructions for all of these services. At the end of the run you are given an HTML file with instructions that can be shared with friends, family members, and fellow activists.",
+    "zh": "Streisand 设置一个新的服务器, 运行您选择的 WireGuard、 OpenConnect、 OpensSSH、 Op开放VPN、 Shadowsocks、 sshlh、 Stunnel 或 Tor 桥。 它也为所有这些服务生成自定义指令 。 运行结束时, 您将获得一个 HTML 文件, 该文件的指令可以与朋友、 家庭成员和其他活动家共享 。",
+    "machine": true
+  },
+  "reduxjs/react-redux": {
+    "source": "Official React bindings for Redux",
+    "zh": "Redux 的正式反应绑定",
+    "machine": true
+  },
+  "shieldfy/API-Security-Checklist": {
+    "source": "Checklist of the most important security countermeasures when designing, testing, and releasing your API",
+    "zh": "设计、测试和发布您的API时最重要的安全措施清单",
+    "machine": true
+  },
+  "postgres/postgres": {
+    "source": "Mirror of the official PostgreSQL GIT repository. Note that this is just a *mirror* - we don't work with pull requests on github. To contribute, please see https://wiki.postgresql.org/wiki/Submitting_a_Patch",
+    "zh": "官方 PostgreSQL GIT 仓库的镜像。 请注意, 这只是一个“ mirror * ” - 我们不处理 Guthub 的拉动请求 。 要贡献, 请参见",
+    "machine": true
+  },
+  "GoogleContainerTools/distroless": {
+    "source": "🥑  Language focused docker images, minus the operating system.  ",
+    "zh": "以语言为焦点的 docker 图像, 减去操作系统 。",
+    "machine": true
+  },
+  "microsoft/api-guidelines": {
+    "source": "Microsoft REST API Guidelines",
+    "zh": "微软 REST API 指南",
+    "machine": true
+  },
+  "frida/frida": {
+    "source": "Main repo for hosting release binaries",
+    "zh": "主机发布二进制主机",
+    "machine": true
+  },
+  "ovity/octotree": {
+    "source": "GitHub on steroids",
+    "zh": "类固醇上的基特赫布",
+    "machine": true
+  },
+  "chalk/chalk": {
+    "source": "🖍 Terminal string styling done right",
+    "zh": "终端字符串设置正确",
+    "machine": true
+  },
+  "PrimeIntellect-ai/prime-agent": {
+    "source": "A self-improving RLM agent for coding workflows and long-running autonomous tasks.",
+    "zh": "一个自我改进的RLM代理,用于编码工作流程和长期的自主任务。",
+    "machine": true
+  },
+  "dotnet/maui": {
+    "source": ".NET MAUI is the .NET Multi-platform App UI, a framework for building native device applications spanning mobile, tablet, and desktop.",
+    "zh": ".NET MAUI 是.NET 多平台 App UI, 用于建立覆盖移动、平板和桌面的本地设备应用程序的框架。",
+    "machine": true
+  },
+  "NVIDIA/NemoClaw": {
+    "source": "Run agents like Hermes, LangChain Deep Agents, and OpenClaw more securely inside NVIDIA OpenShell with managed inference",
+    "zh": "运行代理器,如赫尔墨斯,朗钱深层代理器和 OpenClaw 更安全地在 NVIDIA OpenShell 内使用有管理的推理",
+    "machine": true
+  },
+  "rome/tools": {
+    "source": "Unified developer tools for JavaScript, TypeScript, and the web",
+    "zh": "JavaScript、 TypeScrippt 和网络的统一开发工具",
+    "machine": true
+  },
+  "conwnet/github1s": {
+    "source": "One second to read GitHub code with VS Code.",
+    "zh": "一秒钟后读出 GitHub 代码与 VS 代码 。",
+    "machine": true
+  },
+  "pqrs-org/Karabiner-Elements": {
+    "source": "Karabiner-Elements is a powerful tool for customizing keyboards on macOS",
+    "zh": "Karabiner- Emints 是定制 macOS 键盘的强大工具",
+    "machine": true
+  },
+  "ntdevlabs/tiny11builder": {
+    "source": "WinUI app for building smaller, customized Windows 11 images.",
+    "zh": "用于建造小的、定制的 Windows 11 图像的 WinUI 应用程序 。",
+    "machine": true
+  },
+  "spmallick/learnopencv": {
+    "source": "Learn OpenCV  : C++ and Python Examples",
+    "zh": "学习 OpenCV: C++ 和 Python 示例",
+    "machine": true
+  },
+  "gildas-lormeau/SingleFile": {
+    "source": "Web Extension for saving a faithful copy of a complete web page in a single HTML file",
+    "zh": "用于将完整网页的忠实副本保存在单一 HTML 文件的网络扩展名",
+    "machine": true
+  },
+  "Sanster/IOPaint": {
+    "source": "Image inpainting tool powered by SOTA AI Model. Remove any unwanted object, defect, people from your pictures or erase and replace(powered by stable diffusion) any thing on your pictures.",
+    "zh": "图像油漆工具由 SOTA AI 模型驱动。 从您的图片中移除任何不想要的对象、 缺陷、 人或擦除并替换( 由稳定扩散驱动) 您图片上的任何东西 。",
+    "machine": true
+  },
+  "google/eng-practices": {
+    "source": "Google's Engineering Practices documentation",
+    "zh": "Google的工程实践文件",
+    "machine": true
+  },
+  "chartdb/chartdb": {
+    "source": "Database diagrams editor that allows you to visualize and design your DB with a single query.",
+    "zh": "数据库图表编辑器,使您能够用一个查询来视觉化和设计您的 DB 。",
+    "machine": true
+  },
+  "phoenixframework/phoenix": {
+    "source": "Peace of mind from prototype to production",
+    "zh": "从原型到生产,思想平静",
+    "machine": true
+  },
+  "tangency-labs/solidcraft": {
+    "source": "SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Desktop, web, and automation through MCP.",
+    "zh": "SolidCraft:一个开源参数 3D CAD 应用软件,它通过 MCP , 以纯锈度、 桌面、 网络和自动化 的形式建立。",
+    "machine": true
+  },
+  "lensapp/lens": {
+    "source": "Lens - The way the world runs Kubernetes",
+    "zh": "镜头 - 世界运行库伯涅茨的方式",
+    "machine": true
+  },
+  "vectordotdev/vector": {
+    "source": "A high-performance observability data pipeline.",
+    "zh": "高性能可观测数据管道。",
+    "machine": true
+  },
+  "yjs/yjs": {
+    "source": "Shared data types for building collaborative software",
+    "zh": "共享数据类型,用于建设合作软件",
+    "machine": true
+  },
+  "QuantConnect/Lean": {
+    "source": "Lean Algorithmic Trading Engine by QuantConnect (Python, C#)",
+    "zh": "Qantconnect 的精益解算法贸易引擎( Python, C# )",
+    "machine": true
+  },
+  "magic-wormhole/magic-wormhole": {
+    "source": "get things from one computer to another, safely",
+    "zh": "安全地把东西从一台电脑拿到另一台电脑",
+    "machine": true
+  },
+  "ImranR98/Obtainium": {
+    "source": "Get Android app updates straight from the source.",
+    "zh": "直接从源头获得安卓软件更新",
+    "machine": true
+  },
+  "DarkFlippers/unleashed-firmware": {
+    "source": "Flipper Zero Unleashed Firmware",
+    "zh": "翻转器零未擦除的固件",
+    "machine": true
+  },
+  "bilibili/flv.js": {
+    "source": "HTML5 FLV Player",
+    "zh": "HTML5 FLV 玩家",
+    "machine": true
+  },
+  "CodeEditApp/CodeEdit": {
+    "source": "📝 CodeEdit App for macOS – Elevate your code editing experience. Open source, free forever.",
+    "zh": "代码编辑程序 macOS - 提升您的代码编辑经验 。 开源, 永远免费 。",
+    "machine": true
+  },
+  "grpc/grpc-go": {
+    "source": "The Go language implementation of gRPC. HTTP/2 based RPC",
+    "zh": "GRPC. HTTP/2基于RPC的Go语言实施",
+    "machine": true
+  },
+  "tabler/tabler-icons": {
+    "source": "A set of over 7000 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+    "zh": "一套超过7000个免费的 麻省理工学院许可的高级 SVG 图标,供您在网络项目中使用。",
+    "machine": true
+  },
+  "lissy93/personal-security-checklist": {
+    "source": "🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026",
+    "zh": "2026年为保护数字安全和隐私汇编的300+提示清单",
+    "machine": true
+  },
+  "zsh-users/zsh-syntax-highlighting": {
+    "source": "Fish shell like syntax highlighting for Zsh.",
+    "zh": "鱼壳就像Zsh的语法加亮。",
+    "machine": true
+  },
+  "benweet/stackedit": {
+    "source": "In-browser Markdown editor",
+    "zh": "浏览器标记编辑器",
+    "machine": true
+  },
+  "github/copilot-docs": {
+    "source": "Documentation for GitHub Copilot",
+    "zh": "GitHub 联合驾驶文件",
+    "machine": true
+  },
+  "wwebjs/whatsapp-web.js": {
+    "source": "A WhatsApp client library for NodeJS that connects through the WhatsApp Web browser app",
+    "zh": "用于节点JS 的“WhatsApp”客户端库, 可通过“Whatsapp” Web 浏览器应用程序连接",
+    "machine": true
+  },
+  "wandb/openui": {
+    "source": "OpenUI let's you describe UI using your imagination, then see it rendered live.",
+    "zh": "OpenUI 让我们用你的想象来描述UI, 然后看看它能活下来.",
+    "machine": true
+  },
+  "micro/go-micro": {
+    "source": " An agent harness and service framework for Go.",
+    "zh": "代理控制和服务框架的Go。",
+    "machine": true
+  },
+  "ipfs/ipfs": {
+    "source": "Peer-to-peer hypermedia protocol",
+    "zh": "同侪超媒体协议",
+    "machine": true
+  },
+  "opa334/TrollStore": {
+    "source": "Jailed iOS app that can install IPAs permanently with arbitary entitlements and root helpers because it trolls Apple",
+    "zh": "用于永久性安装有仲裁权益和根助手的 iOS 应用程序, 因为它能吸引苹果",
+    "machine": true
+  },
+  "sebastianruder/NLP-progress": {
+    "source": "Repository to track the progress in Natural Language Processing (NLP), including the datasets and the current state-of-the-art for the most common NLP tasks.",
+    "zh": "跟踪自然语言处理(NLP)进展情况的仓库,包括数据集和目前最常用的NLP任务的最新数据。",
+    "machine": true
+  },
+  "mislav/hub": {
+    "source": "A command-line tool that makes git easier to use with GitHub.",
+    "zh": "命令行工具, 使 GitHub 更容易使用 。",
+    "machine": true
+  },
+  "SwiftyJSON/SwiftyJSON": {
+    "source": "The better way to deal with JSON data in Swift.",
+    "zh": "处理JSON在斯威夫特的数据的最好方法",
+    "machine": true
+  },
+  "mochajs/mocha": {
+    "source": "☕️ Classic, reliable, trusted test framework for Node.js and the browser",
+    "zh": "用于节点js 和浏览器的经典、可靠、可信赖的测试框架",
+    "machine": true
+  },
+  "livekit/livekit": {
+    "source": "End-to-end realtime stack for connecting humans and AI",
+    "zh": "连接人类和人工智能的端对端实时堆叠",
+    "machine": true
+  },
+  "svg/svgo": {
+    "source": "SVG Optimizer for Node.js and CLI. ⚙️",
+    "zh": "SVG 节点js 和 CLI 的优化",
+    "machine": true
+  },
+  "wavetermdev/waveterm": {
+    "source": "An open-source, AI-integrated, cross-platform terminal for seamless workflows",
+    "zh": "用于无缝工作流程的开放源码、 AI- 集成、 跨平台终端",
+    "machine": true
+  },
+  "doomemacs/core": {
+    "source": "An Emacs framework for the stubborn martian hacker",
+    "zh": "固执的马提亚黑客的埃玛斯框架",
+    "machine": true
+  },
+  "simplex-chat/simplex-chat": {
+    "source": "SimpleX - the first messaging network operating without user identifiers of any kind - 100% private by design! iOS, Android and desktop apps 📱!",
+    "zh": "SimpleX - 第一个没有用户识别码的通讯网络 - 100%的私人设计! iOS, Android 和桌面应用程序 !",
+    "machine": true
+  },
+  "Robbyant/lingbot-map": {
+    "source": "[ECCV 2026 Best Paper Award Candidate] LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction",
+    "zh": "[ECCV 2026 最佳论文奖候选人] LingBot-Map: 3D 重建的几何环境变异器",
+    "machine": true
+  },
+  "ory/hydra": {
+    "source": "Internet-scale OpenID Certified™ OpenID Connect and OAuth2.1 provider that integrates with your user management through headless APIs. Solve OIDC/OAuth2 user cases over night. Consume as a service on Ory Network or self-host. Trusted by OpenAI and many others for scale and security. Written in Go.",
+    "zh": "Internet 规模的 OpenID 认证的 OpenceID 连接和 OAuth2.1 提供商,它们通过无头 API 与您的用户管理整合。 夜间解密 OIDC/OAuth2 用户案例。 在 Ory 网络或自我主机上连接服务。 由 OpenAI 和其他许多用户信任, 用于比例和安全 。 以 Go 编写 。",
+    "machine": true
+  },
+  "StarTrail-org/LEANN": {
+    "source": "[MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.",
+    "zh": "[MLSYS2026最佳纸张]: 使用LEANN的所有设备使用RAG。 使用快速、准确和100%的私人RAG应用程序时, 享受97%的存储节余 。",
+    "machine": true
+  },
+  "divamgupta/diffusionbee-stable-diffusion-ui": {
+    "source": "Diffusion Bee is the easiest way to run Stable Diffusion locally on your M1 Mac. Comes with a one-click installer. No dependencies or technical knowledge needed.",
+    "zh": "扩散蜜蜂是本地使用您的 M1 Mac 进行稳定扩散的最简单方式。 使用单击安装器来显示。 不需要依赖性或技术知识 。",
+    "machine": true
+  },
+  "Portkey-AI/gateway": {
+    "source": "A blazing fast AI Gateway with integrated guardrails. Route to 1,600+ LLMs, 50+ AI Guardrails with 1 fast & friendly API.",
+    "zh": "快速的AI网关,配有综合护栏。通向1 600+LMs、50+AI卫栏的路线,配有1个快速和友好的API。",
+    "machine": true
+  },
+  "go-admin-team/go-admin": {
+    "source": "go-admin is a Gin + Vue starter kit for admin applications, supporting Element UI, Arco Design, and Ant Design. Features include multi-tenancy, user management, JWT authentication, RBAC, code generation, a form builder, and scheduled tasks. Build your own admin app in just 3 minutes.",
+    "zh": "Go- admin 是用于行政管理应用程序的 Gin + Vue 启动器工具包, 支持元素 UI、 Arco 设计和 Ant 设计。 特性包括多重租赁、 用户管理、 JWT 认证、 RBAC 、 代码生成、 窗体构建器 以及计划的任务 。 只需3分钟即可构建您的管理员应用程序 。",
+    "machine": true
+  },
+  "amitshekhariitbhu/android-interview-questions": {
+    "source": "Your Cheat Sheet For Android Interview - Android Interview Questions and Answers",
+    "zh": "Android采访的零用钱单 - Android采访问答",
+    "machine": true
+  },
+  "is-a-dev/register": {
+    "source": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+    "zh": "带上你自己的可爱的外表",
+    "machine": true
+  },
+  "careercup/CtCI-6th-Edition": {
+    "source": "Cracking the Coding Interview 6th Ed. Solutions",
+    "zh": "解码采访 6 Ed.",
+    "machine": true
+  },
+  "ds300/patch-package": {
+    "source": "Fix broken node modules instantly  🏃🏽‍♀️💨",
+    "zh": "立即修补断的节点模块",
+    "machine": true
+  },
+  "stenzek/duckstation": {
+    "source": "Fast PlayStation 1 emulator for x86-64/AArch32/AArch64/RV64",
+    "zh": "X86-64/AArch32/AArchid 64/RV64 的快速播放器 1 模拟器",
+    "machine": true
+  },
+  "autogluon/autogluon": {
+    "source": "Fast and Accurate ML in 3 Lines of Code",
+    "zh": "快速和准确的 ML 代码行数 3",
+    "machine": true
+  },
+  "browserstate/history.js": {
+    "source": "History.js gracefully supports the HTML5 History/State APIs (pushState, replaceState, onPopState) in all browsers. Including continued support for data, titles, replaceState. Supports jQuery, MooTools and Prototype.  For HTML5 browsers this means that you can modify the URL directly, without needing to use hashes anymore. For HTML4 browsers it will revert back to using the old onhashchange functionality.",
+    "zh": "历史. js 优雅地支持所有浏览器中的 HTML5 历史/ 状态 APIs( push state, 替换 State, 在 Popstate) 。 包括持续支持数据、 标题、 替换状态。 支持 jQuery, MooTools 和 原型。 对于 HTML 5 浏览器, 这意味着您可以直接修改 URL, 无需再使用 hashes 。 对于 HLTML4 浏览器来说, 它将返回到使用旧的 Ongashchange 功能上 。",
+    "machine": true
+  },
+  "francescopace/espectre": {
+    "source": "Wi-Fi motion sensing platform for ESP32. C++ SDK, ESPHome, Native, and Matter frontends, browser tools, and a CLI for the full device lifecycle. GPLv3 and commercial licensing.",
+    "zh": "ESP32. C++SDK、ESPHome、原生和物质前端、浏览器工具和整个设备生命周期的CLI的无线运动感应平台。 GPLv3 和商业许可。",
     "machine": true
   }
 }

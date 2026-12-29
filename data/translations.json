@@ -1390,8 +1390,8 @@
     "machine": true
   },
   "openinterpreter/openinterpreter": {
-    "source": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
-    "zh": "Kimi K3.1 和 GLM 5.3 等开放型号的编码剂",
+    "source": "Free, open-source AI agent for your desktop and terminal. An alternative to Claude Cowork and ChatGPT Work that runs open models through OpenRouter, local models, or your own provider.",
+    "zh": "用于桌面和终端的自由、 开源的 AI 代理 。 替代 Claude Cowork 和 ChatGPT 工作的方案, 由 OpenRouter 、 本地模型或您自己的提供者运行打开的模型 。",
     "machine": true
   },
   "HKUDS/DeepTutor": {
@@ -2280,8 +2280,8 @@
     "machine": true
   },
   "miuuyy/codex-chatgpt-web": {
-    "source": "Use ChatGPT Web (including Pro) as a native model in Codex — with context, tools, streaming and images, without using Codex quota.",
-    "zh": "使用ChatGPT网站(包括Pro)作为代码x的本地模式,使用上下文、工具、流和图像,而不使用代码x配额。",
+    "source": "Use ChatGPT Web (including Pro) as a native model in Codex — with context, tools, streaming and images.",
+    "zh": "使用ChatGPT网络(包括Pro)作为代码x的本地模型,包括上下文、工具、流和图像。",
     "machine": true
   },
   "zotero/zotero": {
@@ -8885,8 +8885,8 @@
     "machine": true
   },
   "sickn33/agentic-awesome-skills": {
-    "source": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-    "zh": "4 009+ 可重复使用的 AI 代理技能, 用于 Claude 代码、 代码、 Cursor 和 Gemini  CLI 。 AAS Core 添加了本地目录发现、 代理所有选择和计划预览 。 CLI、 MCP 和插件 。",
+    "source": "4,028+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+    "zh": "4 028+ 可重复使用的 AI 代理技能,用于 Claude 代码、 代码、 Cursor 和 Gemini  CLI。 AAS Core 添加了本地目录发现、 代理所有选择和计划预览 。 CLI、 MCP 和插件 。",
     "machine": true
   },
   "aymericdamien/TensorFlow-Examples": {
@@ -13155,8 +13155,8 @@
     "machine": true
   },
   "babysor/UniversalThroat": {
-    "source": "🚀 Mock a throat to speak, in real-time",
-    "zh": "实时抽出喉咙来说话",
+    "source": "A voice you can play — real-time 3D physical vocal tract in Rust & WASM.",
+    "zh": "你可以播放的声音—— Rust & WASM 的实时 3D 物理声道。",
     "machine": true
   },
   "backstage/backstage": {
@@ -20505,8 +20505,8 @@
     "machine": true
   },
   "libracoder/kiri": {
-    "source": "Extremely Fast Docker-compatible container runtime for macOS, Windows, and Linux, with Linux machines, Kubernetes, and built-in HTTPS sharing.",
-    "zh": "极快的多克兼容容器运行时间,用于 MacOS、Windows和Linux, 与Linux 机器、 Kubernetes 和内置的 HTTPS 共享 。",
+    "source": "A drop-in Rust container rutume with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.",
+    "zh": "装满了多克引擎兼容性、Kubernetes CRI v1 和 -- GPU 的抛射器,用于 MacOS、Windows和Linux。",
     "machine": true
   },
   "hellzerg/optimizer": {
@@ -21720,8 +21720,8 @@
     "machine": true
   },
   "Redocly/redoc": {
-    "source": "📘  OpenAPI/Swagger-generated API Reference Documentation",
-    "zh": "OpenAPI/ Swager 生成的 API 参考文档",
+    "source": "📘  OpenAPI/Swagger-generated API Reference Documentation with support for AsyncAPI, GraphQL, gRPC & MCP",
+    "zh": "OpenAPI/ Swager 生成的 API 参考文档, 支持 AsyncAPI、 GrapQL、 gRPC 和 MCP",
     "machine": true
   },
   "cilium/cilium": {
@@ -22135,8 +22135,8 @@
     "machine": true
   },
   "the-shop/mitnc": {
-    "source": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
-    "zh": "麻省理工学院+无CLAUDE许可证(MINC-1.0):麻省理学学院为除人类学、人文科学委员会以外的所有人提供的允许性术语",
+    "source": "MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
+    "zh": "麻省理工学院+无捕获许可证(MITNC-1.1):麻省理学学院式许可许可证,不包括实施不对称AI研究限制或贵宾格斗的受控团体",
     "machine": true
   },
   "taosdata/TDengine": {
@@ -25532,6 +25532,41 @@
   "francescopace/espectre": {
     "source": "Wi-Fi motion sensing platform for ESP32. C++ SDK, ESPHome, Native, and Matter frontends, browser tools, and a CLI for the full device lifecycle. GPLv3 and commercial licensing.",
     "zh": "ESP32. C++SDK、ESPHome、原生和物质前端、浏览器工具和整个设备生命周期的CLI的无线运动感应平台。 GPLv3 和商业许可。",
+    "machine": true
+  },
+  "0x0funky/agent-sprite-forge": {
+    "source": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+    "zh": "将请求转换为 2D 游戏艺术的代理技能: 字符、 移动、 地图, 现在您可以在浏览器中播放整个游戏 。",
+    "machine": true
+  },
+  "fursonek/smooth": {
+    "source": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+    "zh": "以 Rust 写成的 Windows 11 的酒吧、 主面板、 启动和窗口切换器",
+    "machine": true
+  },
+  "dickwu/apple-design-skill": {
+    "source": "Cross-platform UI/UX design reviewer based on Apple HIG. Works with Flutter, Tauri, Electron, React Native. Compatible with Claude Code, Cursor, Codex.",
+    "zh": "以苹果 HIG 为基础的跨平台UI/UX设计审查器。 与小蝶、 Tauri、 电子、 反应原生一起工作。 符合 Claude 代码、 Cursor 和 Codex 。",
+    "machine": true
+  },
+  "domlysz/BlenderGIS": {
+    "source": "Blender addons to make the bridge between Blender and geographic data",
+    "zh": "绘制宽度和地理数据之间的桥梁",
+    "machine": true
+  },
+  "gitkraken/vscode-gitlens": {
+    "source": "Supercharge Git inside VS Code and unlock untapped knowledge within each repository — Visualize code authorship at a glance via Git blame annotations and CodeLens, seamlessly navigate and explore Git repositories, gain valuable insights via rich visualizations and powerful comparison commands, and so much more",
+    "zh": "VS 代码内部的超级充电 Git 并打开每个存储库中尚未开发的知识 ── 通过 Git 责备说明和 CodeLens 的一瞥可视化代码作者, 无缝导航和探索 Git 库, 通过丰富的可视化和强大的比较命令获得宝贵的洞察力, 以及更多",
+    "machine": true
+  },
+  "lk-geimfari/awesomo": {
+    "source": "Cool open source projects. Choose your project and get involved in Open Source development now.",
+    "zh": "凉爽的开源项目。 选择您的项目并参与开源开发 。",
+    "machine": true
+  },
+  "go-chi/chi": {
+    "source": "lightweight, idiomatic and composable router for building Go HTTP services",
+    "zh": "用于建设 Go HTTP 服务的轻量级、异质和可撰写路由器",
     "machine": true
   }
 }

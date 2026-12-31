@@ -220,8 +220,9 @@
     "zh": "为 AI 助手提供跨平台界面设计和用户体验设计方面的指导，适用于网页和移动应用等项目。"
   },
   "clash-verge-rev/clash-verge-rev": {
-    "source": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
-    "zh": "基于 Tauri 的图形化代理客户端，可在 Windows、macOS 和 Linux 上管理代理配置。"
+    "source": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience. DESKTOP devices only. ",
+    "zh": "一个基于 Tauri 的现代图形用户界面客户端, 设计该客户端在 Windows、 macOS 和 Linux 中运行, 以获取定制的代理经验 。 DESKTOP 设备仅能运行 。",
+    "machine": true
   },
   "AUTOMATIC1111/stable-diffusion-webui": {
     "source": "Stable Diffusion web UI",
@@ -6260,8 +6261,8 @@
     "machine": true
   },
   "zortos293/Lichii": {
-    "source": "VERY experimental Nintendo Switch 1/2 emulator",
-    "zh": "实验性很强的任天堂开关 1/2 模拟器",
+    "source": "Nintendo Switch 1/2 emulator",
+    "zh": "任天堂开关 1/2 模拟器",
     "machine": true
   },
   "microsoft/TypeScript-React-Starter": {
@@ -6410,8 +6411,8 @@
     "machine": true
   },
   "filecxx/FileCentipede": {
-    "source": "Cross-platform internet upload/download manager for HTTP(S), FTP(S), SSH, magnet-link, BitTorrent, m3u8, mpd, ed2k, and online videos.  WebDAV client, FTP client, SSH client.",
-    "zh": "HTTP(S)、 FTP(S) 、 SSH、 磁链接、 BitTorrent、 m3u8、 mpd、 ed2k 和在线视频的跨平台互联网上传/下载管理器。 WebDAV 客户端、 FTP 客户端和 SSH 客户端 。",
+    "source": "Cross-platform internet upload/download manager for HTTP(S), FTP(S), SSH, magnet-link, BitTorrent, m3u8, mpd, ed2k, and online videos.  WebDAV client, FTP client, SSH client, HTTP server, WebDAV server.",
+    "zh": "HTTP(S)、 FTP(S) 、 SSH、 磁链接、 BitTorrent、 m3u8、 mpd、 ed2k 和在线视频的跨平台互联网上传/ 下载管理器。 WebDAV 客户端、 FTP 客户端, SSH 客户端 、 HTTP 服务器、 WebDav 服务器 。",
     "machine": true
   },
   "mathjax/MathJax": {
@@ -14760,8 +14761,8 @@
     "machine": true
   },
   "erkamyaman/rust-anything": {
-    "source": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
-    "zh": "在 Rust 中重新写入您的应用程序, 逐块地, 并检查每一步的原件 。 在 TypeScript、 JavaScrippt、 Python、 Go、 Ruby、 Java、 C、 PHP、 C#、 Kotlin、 PowerShell 和 Swift 中工作 。",
+    "source": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Claude Code plugin and skill that also works in Codex and Cursor. Ports TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
+    "zh": "在 Rust 中重写您的应用程序, 逐个拼写, 每一步都对照原件进行检查 。 Claude 代码插件和技能在代码和光标中同样有效 。 端口Script、 JavaScrippt、 Python、 Go、 Ruby、 Java、 C、 PHP、 C#、 Kotlin、 Powershell 和 Swift 。",
     "machine": true
   },
   "google-gemini/cookbook": {
@@ -18545,8 +18546,8 @@
     "machine": true
   },
   "enescingoz/awesome-n8n-templates": {
-    "source": "280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG   chatbots, email automation, social media, DevOps, and document processing. The largest open-source n8n template collection.",
-    "zh": "280+ 免费 n8n 自动化模板—— Gmail、 Telegram、 Slack、 Discord、 WhatsApp、 Google 驱动器、 Notion、 OpenAI 等的现用工作流程。 AI 代理、 RAG 聊天机、 电子邮件自动化、 社交媒体、 DevOps 和文件处理。 最大的开放源 n8n模板收藏 。",
+    "source": "655 free n8n workflow templates for AI agents, RAG chatbots, Gmail, Google Sheets, Telegram and more. Browse 17 categories, compare triggers and setup requirements, and download JSON files to import into n8n.",
+    "zh": "AI 代理器、 RAG 聊天室、 Gmail、 Google 工作表、 Telegram 等 655 个免费 n8n 工作流程模板。 浏览 17 个类别, 比较触发和设置要求, 下载 JSON 文件以导入 n8n。",
     "machine": true
   },
   "ApolloAuto/apollo": {
@@ -21820,8 +21821,8 @@
     "machine": true
   },
   "letta-ai/letta": {
-    "source": "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
-    "zh": "国家代理人平台:拥有先进的记忆的AI,可以学习并随着时间的推移自我改进。",
+    "source": "Build stateful agents: AI that can learn and self-improve over time.",
+    "zh": "建立有声望的代理机构:大赦国际可以学习并随着时间的推移自我改进。",
     "machine": true
   },
   "smicallef/spiderfoot": {
@@ -22680,8 +22681,8 @@
     "machine": true
   },
   "screenpipe/screenpipe": {
-    "source": "YC (S26) | Screenpipe finds the work worth automating | Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.",
-    "zh": "YC (S26) ++++ 屏幕管道发现该工作值得自动化 \\\\ 持续记录计算机在本地的工作, 发现重复的工作流程, 并将结果交给您已经使用过的任何代理 。",
+    "source": "YC (S26) | Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.",
+    "zh": "YC (S26)  ⁇  持续记录计算机在本地的工作, 发现重复的工作流程, 并将结果交给您已经使用过的任何代理 。",
     "machine": true
   },
   "Free-TV/IPTV": {
@@ -24960,8 +24961,8 @@
     "machine": true
   },
   "HKUDS/AI-Trader": {
-    "source": "\"AI-Trader: 100% Fully-Automated Agent-Native Trading\"  ",
-    "zh": "\"AI-Trader: 100% 完全自动的代理 - 国家交易\"",
+    "source": "AI-Trader: From Trading Agents to Financial Intelligence. Build autonomous trading agents. Explore collective intelligence. Verify financial reasoning.",
+    "zh": "AI-Trader:从贸易代理到金融情报机构,建立自主的贸易代理机构,探索集体情报,核查金融推理。",
     "machine": true
   },
   "MatsuriDayo/NekoBoxForAndroid": {
@@ -25597,6 +25598,21 @@
   "arjun988/blender-skills": {
     "source": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
     "zh": "94项光标、克洛德代码、基罗和代码等专门技术 -- -- 由阻塞到发动机出口的MCP动力生产管道。",
+    "machine": true
+  },
+  "dkaraush/tinyasr": {
+    "source": "Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to every device — mobile, desktop, and browser (WebAssembly).",
+    "zh": "轻量级语音识别库和数量化的INT4模型收藏,使每个设备——移动、桌面和浏览器(WebAssembly)的75种语言(每个模型~30-38 MiB)的具有竞争力、多语种的ASR精确度小幅下载。",
+    "machine": true
+  },
+  "saadkamal/opensky": {
+    "source": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+    "zh": "用于 MacOS、 Windows 和 Linux 的 OpenAI Skydive 最佳的开放源码选择。 用 ChatGPT 或 Gemini Live 控制您的桌面的语音或文字, 或与 Ollama 和 Whisper 运行离线 。",
+    "machine": true
+  },
+  "beenuar/AiSOC": {
+    "source": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
+    "zh": "开放源码 AI 安全操作中心: 警报聚合、 LLM 代理处理、 MITRE ATT&CK 调查,以及每个代理步骤的可重放的决定分类账。 自动操作, 没有 API 密钥, AGPL-3. 0 许可运行。 为 Claude、 Cursor 和 继续 安装 MCP 服务器 。",
     "machine": true
   }
 }

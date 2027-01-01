@@ -1961,8 +1961,8 @@
     "machine": true
   },
   "typescript-eslint/typescript-eslint": {
-    "source": ":sparkles: Monorepo for all the tooling which enables ESLint to support TypeScript",
-    "zh": "允许ESLint 支持 TypeScript 的所有工具的单价",
+    "source": ":sparkles: Powerful static analysis for JavaScript and TypeScript.",
+    "zh": "JavaScript 和 TypeScrippt 的强大静态分析 。",
     "machine": true
   },
   "alievk/avatarify-python": {
@@ -3761,8 +3761,8 @@
     "machine": true
   },
   "tonhowtf/omniget": {
-    "source": "The original OmniGet. Free downloader for YouTube, music and the courses you bought (Hotmart, Udemy, Kiwify), and a local MCP server so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser and files. Open source, for Windows, macOS and Linux.",
-    "zh": "原版 OmniGet 。 用于YouTube、 音乐和您购买的课程( Hotmart、 Udemy、 Kiwify) 的免费下载器, 以及本地 MCP 服务器, 这样 Claude 代码、 Codex 和 Cursor 就可以使用您的登录账户、 内置浏览器和文件 。 开源 , 用于 Windows、 macOS 和 Linux 。",
+    "source": "Free, open-source video downloader, download manager and yt-dlp GUI for Windows, macOS and Linux: YouTube, Instagram, TikTok, music, torrents and the courses you bought on Udemy or Hotmart. Also a local MCP server, so Claude Code, Codex and Cursor can use your logged-in accounts, built-in browser and files. The original OmniGet.",
+    "zh": "自由、 开放源码视频下载器、 下载管理器和 yt- dlp GUI 用于 Windows、 macOS 和 Linux : YouTube、 Instagram、 TikTok、 音乐、 种子 和您在 Udemy 或 Hotmart 上购买的课程 。 还有一个本地 MCP 服务器, 所以 Claude 代码、 codex 和 Cursor 可以使用您的登录账户、 内置浏览器和文件 。",
     "machine": true
   },
   "erusev/parsedown": {
@@ -4301,8 +4301,8 @@
     "machine": true
   },
   "NevaMind-AI/memU": {
-    "source": "Personal memory across agents",
-    "zh": "代理商的个人内存",
+    "source": "Open-source personal memory for AI agents. One long-term memory shared by Claude Code, Codex, Cursor, OpenClaw and more.",
+    "zh": "AI 代理的开源个人内存。 由 Claude 代码、 代码、 Cursor 、 OpenClaw 等共享的一个长期内存 。",
     "machine": true
   },
   "Qloapps/QloApps": {
@@ -5941,8 +5941,8 @@
     "machine": true
   },
   "parcel-bundler/parcel": {
-    "source": "The zero configuration build tool for the web. 📦🚀",
-    "zh": "网络的零配置构建工具 。",
+    "source": "The batteries-included build tool for the web. 📦🚀",
+    "zh": "包括电池的网络建设工具。",
     "machine": true
   },
   "linshenkx/prompt-optimizer": {
@@ -8886,8 +8886,8 @@
     "machine": true
   },
   "sickn33/agentic-awesome-skills": {
-    "source": "4,039+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
-    "zh": "4,039+ 可重复使用的 AI 代理技能, 用于 Claude 代码、 代码、 Cursor 和 Gemini  CLI。 AAS Core 添加本地目录发现、 代理所有选择和计划预览 。 CLI、 MCP 和插件 。",
+    "source": "4,077+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+    "zh": "4,077+ 克洛德代码、 代码、 库尔索和 双子星 CLI 的可重复使用的 AI 代理技能。 AAS Core 添加了本地目录发现、 代理所有的选择和计划预览 。 CLI、 MCP 和插件 。",
     "machine": true
   },
   "aymericdamien/TensorFlow-Examples": {
@@ -9041,8 +9041,8 @@
     "machine": true
   },
   "soxoj/maigret": {
-    "source": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
-    "zh": "以用户名从6K网站收集个人档案。",
+    "source": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+    "zh": "以用户名从30K网站收集个人档案。",
     "machine": true
   },
   "facebookresearch/faiss": {
@@ -12781,8 +12781,8 @@
     "machine": true
   },
   "Albert-Weasker/niubigeo": {
-    "source": "Open-source GEO & AI visibility CLI, TypeScript SDK, GitHub Action & B2B lead finder for ChatGPT, Perplexity, Claude, Gemini & Asian AI (niubigeo.ai).",
-    "zh": "开放源码的GEO和AI可见度 CLI, TypeScript SDK, GitHub Action & B2B 首席查找器, 用于聊天GPT, Perplisity, Claude, Gemini 和 Asia AI (niubigeo.ai)。",
+    "source": "Open-source GEO monitoring tool & AI visibility platform (CLI, SDK, GitHub Action, MCP & Cloud) — audit ChatGPT, Perplexity, Claude, Gemini & DeepSeek rankings, citation gaps & B2B leads.",
+    "zh": "开放源码全球环境展望监测工具和AI可见度平台(CLI、SDK、GitHub Action、MCP & Cloud)——审计聊天点PT、Perplication、Claude、Gemini & DeepSeek排名、引用差距和B2B领先。",
     "machine": true
   },
   "blinkospace/blinko": {
@@ -20506,8 +20506,8 @@
     "machine": true
   },
   "libracoder/kiri": {
-    "source": "A drop-in Rust container runtime and free Docker Desktop alternative, with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.",
-    "zh": "投放的 拖放容器运行时间和免费的 Docker 桌面选项, 完全兼容的 Dockker 引擎, Kubernetes CRI v1 和 -- GPU 用于 MacOS、 Windows 和 Linux 。",
+    "source": "A drop-in Rust container runtime and free Docker alternative, with full Docker Engine compatibility, Kubernetes CRI v1 and --GPU passthrough for macOS, Windows and Linux.",
+    "zh": "投放式拉斯特容器运行时间和免费的多克替代, 具有完全的多克引擎兼容性, Kubernetes CRI v1 和 -- GPU 用于 MacOS、 Windows 和 Linux 。",
     "machine": true
   },
   "hellzerg/optimizer": {
@@ -22366,8 +22366,8 @@
     "machine": true
   },
   "hasaneyldrm/exercises-dataset": {
-    "source": "1,324-exercise fitness dataset — animation GIFs, 180×180 thumbnails, muscle-group & equipment data, and step-by-step instructions in 6 languages. The exercise data layer behind the LogPress app.",
-    "zh": "1 324个运动健身数据集——动画GIF、180x180缩略图、肌肉组和设备数据,以及6种语言的分步骤指令。LogPress应用程序后面的练习数据层。",
+    "source": "Open fitness exercise dataset with 849+ 3D MP4 animations, WebP posters, muscle-group and equipment metadata, and step-by-step instructions in 13 languages. Powered by MoveKit; the data layer behind LogPress.",
+    "zh": "开放式健身练习数据集,包括849+ 3D MP4动画、 WebP 海报、肌肉组和设备元数据以及13种语言的分步指令。 由 MoveKit 驱动; LogPress 后面的数据层 。",
     "machine": true
   },
   "greenrobot/EventBus": {
@@ -25613,6 +25613,21 @@
   "beenuar/AiSOC": {
     "source": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
     "zh": "开放源码 AI 安全操作中心: 警报聚合、 LLM 代理处理、 MITRE ATT&CK 调查,以及每个代理步骤的可重放的决定分类账。 自动操作, 没有 API 密钥, AGPL-3. 0 许可运行。 为 Claude、 Cursor 和 继续 安装 MCP 服务器 。",
+    "machine": true
+  },
+  "DEEIX-AI/Winc": {
+    "source": "winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.",
+    "zh": "Winc 是一个由 Rust 和 CPUI 组成的桌面编辑器, 我们自己的 UI 工具箱。 它大约在十分之一的时间内开始, 保持亮度, 大文件打开, 并同时响应每个按键和滚动 。",
+    "machine": true
+  },
+  "51bodila/all-uncensored-ai": {
+    "source": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+    "zh": "您在计算机或电话上未经检查的人工智能。 一个命令检查您的设备, 选择最好的型号, 安装并调制在 Ollama 。 自由、 关闭、 隐私 。",
+    "machine": true
+  },
+  "friuns2/BlackFriday-GPTs-Prompts": {
+    "source": "List of free GPTs that doesn't require plus subscription ",
+    "zh": "免费的GPT 无需加订阅列表",
     "machine": true
   }
 }

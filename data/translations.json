@@ -501,8 +501,8 @@
     "machine": true
   },
   "tt-a1i/archify": {
-    "source": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
-    "zh": "将任何想法、 计划或代码库转换成交互式图表或一页回答: 10 个图表类型、 建筑诊断、 故事视频和 PR 路由。 克洛德代码、 代码、 库索等的代理 Skill 工具 。",
+    "source": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill & MCP server for Claude Code, Codex, Cursor and more.",
+    "zh": "将任何想法、 计划或代码库转换为交互式图表或一页回答: 10 个图表类型、 架构诊断、 故事视频和 PR 步进。 用于 Claude 代码、 代码 、 库索 等的 Agent Skill & MCP 服务器 。",
     "machine": true
   },
   "papers-we-love/papers-we-love": {
@@ -3486,8 +3486,8 @@
     "machine": true
   },
   "feathersjs/feathers": {
-    "source": "The API and real-time application framework",
-    "zh": "API和实时应用框架",
+    "source": "The universal web framework",
+    "zh": "通用网络框架",
     "machine": true
   },
   "google/brotli": {
@@ -5376,8 +5376,8 @@
     "machine": true
   },
   "BaaRai/ARTEX": {
-    "source": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
-    "zh": "ARTEX: AI 自主渗透测试系统; 自我托管、模型认知、证据支持的结果; 秋季-27/ARTEX社区延续, AGPL-3.0。",
+    "source": "Self-hosted autonomous penetration testing platform with replayable proof bundles, deterministic Go verifiers, and isolated sandboxes.",
+    "zh": "自我托管的自动穿透测试平台 配有可重播的验证包 确定性的Go验证器 和孤立的沙箱",
     "machine": true
   },
   "jgthms/bulma": {
@@ -10861,8 +10861,8 @@
     "machine": true
   },
   "mjmirza/app-store-compliance": {
-    "source": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 122 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
-    "zh": "避免常见的 App Store 和 Google 玩游戏拒绝。 公开游戏簿和提交前保护,有128个有文件记录的拒绝模式和修正、隐私清单和数据安全检查、122个跟踪的最后期限( 欧盟AI法、 DSA、 COPPA 、 年龄法) , 以及 AI 编码代理的技能 。",
+    "source": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 149 documented rejection patterns and fixes, privacy manifest and Data safety checks, 122 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+    "zh": "避免常见的 App Store 和 Google 玩游戏拒绝。 公开的游戏簿和提交前保护,有149个文件记录的拒绝模式和修正、隐私清单和数据安全检查、122个跟踪的最后期限(欧盟AI法、DSA、COPPA、年龄法),以及AI编码代理人的技能。",
     "machine": true
   },
   "cyrus-and/gdb-dashboard": {
@@ -25536,8 +25536,8 @@
     "machine": true
   },
   "0x0funky/agent-sprite-forge": {
-    "source": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-    "zh": "将请求转换为 2D 游戏艺术的代理技能: 字符、 移动、 地图, 现在您可以在浏览器中播放整个游戏 。",
+    "source": "Agent skills that make 2D game assets: pixel art characters, spritesheets, character animation, tilemaps, effects and whole games you can play in the browser. An AI sprite generator for Claude Code, Codex, Grok and Antigravity, with export to Godot, Unity and Tiled.",
+    "zh": "生成 2D 游戏资产的代理技能 : 像素艺术字符、 图案表、 字符动画、 平面图、 效果和整个游戏, 您可以在浏览器中播放 。 一个 AI 图案生成器, 用于 Claude 代码、 codex、 Grok 和 反重力 , 并导出到 Godot 、 Unity 和 Tiled 。",
     "machine": true
   },
   "fursonek/smooth": {
@@ -25628,6 +25628,21 @@
   "friuns2/BlackFriday-GPTs-Prompts": {
     "source": "List of free GPTs that doesn't require plus subscription ",
     "zh": "免费的GPT 无需加订阅列表",
+    "machine": true
+  },
+  "huggingface/accelerate": {
+    "source": "🚀 A simple way to launch, train, and use PyTorch models on almost any device and distributed configuration, automatic mixed precision (including fp8), and easy-to-configure FSDP and DeepSpeed support",
+    "zh": "一种在几乎所有装置和分布式配置上发射、培训和使用PyTorrch模型的简单方法,自动混合精度(包括fp8)和易于配置FSDP和DeepSpeed支持",
+    "machine": true
+  },
+  "sergebulaev/linkedin-skills": {
+    "source": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+    "zh": "LinkedIn的Claude技能。 12 Claude 代码和代码化技能, 写出人的声音链接化文章, 手动评论, 得到注意, 分析你的种子, 并建立一个出版的节奏, 全部来自你的终端。 内容工程由 Creative Connects Crafts 编写 。 MIT 。",
+    "machine": true
+  },
+  "babysor/UniThroat": {
+    "source": "Clone a pet's voice from .7s audio. Generate real-time voice for any human and any specie by physical vocal tract. Not a AI.",
+    "zh": "用7秒音频 克隆宠物的声音 给任何人类和任何生物 创造实时的声音",
     "machine": true
   }
 }
